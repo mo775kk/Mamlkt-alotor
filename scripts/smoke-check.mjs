@@ -14,13 +14,13 @@ const requiredSections=['home','siteIndex','oils','catalog','blend','oud','gifts
 check(requiredSections.every(id=>new RegExp(`id=["']${id}["']`).test(html)),'all primary store sections and index exist');
 check(html.includes('فهرس')&&html.includes('index-grid')&&html.includes('الزيوت العطرية'),'visible index directory and oils-first entry');
 check(['oilOrderType','oilOrderSize','oilOrderPrice','addOilOrder'].every(id=>html.includes(`id="${id}"`))&&js.includes('OIL_SPRAY_PRICE')&&js.includes('function addOilOrder()'),'oil size picker and both documented pricing tables are interactive');
-const localStyles=[...html.matchAll(/<link[^>]+href="([^"]+\.css(?:\?[^"]*)?)"/g)].map(m=>m[1]).filter(v=>!/^https?:\/\//i.test(v));check(localStyles.length===1&&localStyles[0]==='style.css?v=royal-night-20261228','single canonical local stylesheet');
+const localStyles=[...html.matchAll(/<link[^>]+href="([^"]+\.css(?:\?[^"]*)?)"/g)].map(m=>m[1]).filter(v=>!/^https?:\/\//i.test(v));check(localStyles.length===1&&localStyles[0].startsWith('style.css?v=royal-night-20261229-v'),'single canonical local stylesheet');
 check((html.match(/<script[^>]+src=/g)||[]).length===2&&html.includes('src="app.js?v=royal-pages-20261228"')&&html.includes('src="ai-service.js?v=royal-entry-20261228"'),'single canonical storefront script');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);check(new Set(ids).size===ids.length,'no duplicate static HTML ids');
 const anchors=[...html.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);const idSet=new Set(ids);check(anchors.every(id=>idSet.has(id)),'all in-page links point to real sections');
 const localRefs=[...html.matchAll(/(?:src|href)="([^"#][^"]*)"/g)].map(m=>m[1].split('?')[0]).filter(v=>!/^https?:\/\//i.test(v)&&!v.startsWith('mailto:')&&!v.startsWith('tel:')&&!v.startsWith('javascript:'));
 check(localRefs.every(v=>exists(v)),'all local HTML assets exist');
-check(css.includes('assets/images/royal-hero.jpg')&&exists('assets/images/royal-hero.jpg'),'royal hero image exists');
+check(css.includes('assets/images/pyramid-palace.svg')&&exists('assets/images/pyramid-palace.svg'),'royal hero image exists');
 check(css.includes('@media(max-width:520px)')&&css.includes('grid-template-columns:repeat(2,minmax(0,1fr))'),'mobile layout and two-column product cards');
 check(js.includes("mamlaka_products")&&js.includes("mamlaka_cart")&&js.includes("mamlaka_wishlist"),'preserve existing localStorage keys');
 check(js.includes('addInquiryToCart')&&js.includes('السعر بعد التأكيد')&&js.includes('لا يمكن تحديده حتى تأكيد الأسعار'),'unreviewed items can be requested without inventing prices');
@@ -34,7 +34,7 @@ check(js.includes('function enrichFragrance(p)')&&js.includes("notesStatus==='ve
 check(js.includes('أحجام العبوة الأصلية حسب المصدر')&&js.includes('مرجع إضافي')&&js.includes('العلامة التجارية')&&js.includes('مصدر صورة العبوة'),'product details distinguish original bottle sizes, brand identity, notes and image sources');
 check(html.includes('id="adminQualityMetrics"')&&js.includes('function renderAdminProducts()')&&js.includes('مؤكد التوفر'),'admin page reports image, note, source, review, and availability coverage');
 check(css.includes('.admin-quality-metrics')&&css.includes('.quality-note'),'catalog quality metrics have responsive readable styling');
-check(manifest.display==='standalone'&&Array.isArray(manifest.icons)&&manifest.icons.length>=2,'PWA manifest remains valid');
+check(manifest.display==='standalone'&&Array.isArray(manifest.icons)&&manifest.icons.length>=2&&manifest.icons.every(icon=>exists(icon.src)),'PWA manifest and every declared icon file are valid');
 check(exists('ai-service.js')&&js.includes('advisorAskAI')&&!js.includes('advisorVoice')&&!html.includes('advisorVoice')&&html.includes('id="advisorQuestion"'),'AI concierge is text-only with safe service configuration and no voice controls');
 check(html.includes('id="kingdomGate"')&&html.includes('دخول المملكة')&&html.includes('id="enterKingdom"'),'royal entry gate and explicit enter action exist');
 check(js.includes('function initKingdomNavigation()')&&js.includes("$('main > section')")&&js.includes("document.body.classList.add('kingdom-routed')")&&css.includes('.kingdom-routed main>section.is-active'),'main sections navigate one at a time');
