@@ -35,6 +35,13 @@ check(js.includes('أحجام العبوة الأصلية حسب المصدر')&
 check(html.includes('id="adminQualityMetrics"')&&js.includes('function renderAdminProducts()')&&js.includes('مؤكد التوفر'),'admin page reports image, note, source, review, and availability coverage');
 check(css.includes('.admin-quality-metrics')&&css.includes('.quality-note'),'catalog quality metrics have responsive readable styling');
 check(manifest.display==='standalone'&&Array.isArray(manifest.icons)&&manifest.icons.length>=2&&manifest.icons.every(icon=>exists(icon.src)),'PWA manifest and every declared icon file are valid');
+const shellMatch=sw.match(/const SHELL=\\[(.*?)\\];/s);
+const shellEntries=shellMatch?[...shellMatch[1].matchAll(/'([^']+)'/g)].map(m=>m[1]):[];
+const shellPaths=shellEntries.map(v=>v.split('?')[0].replace(/^\\.\\//,''));
+check(shellEntries.length>0&&new Set(shellEntries).size===shellEntries.length,'PWA offline shell has entries without duplicate URLs');
+check(shellPaths.every(exists),'every PWA offline shell asset exists in the repository');
+check(['./index.html','./style.css?v=royal-night-20261229-v12','./app.js?v=royal-pages-20261228','./ai-service.js?v=royal-entry-20261228','./manifest.webmanifest?v=store-controls-20261229-v13'].every(v=>shellEntries.includes(v)),'PWA offline shell references the current page, styles, scripts and manifest');
+
 check(exists('ai-service.js')&&js.includes('advisorAskAI')&&!js.includes('advisorVoice')&&!html.includes('advisorVoice')&&html.includes('id="advisorQuestion"'),'AI concierge is text-only with safe service configuration and no voice controls');
 check(html.includes('id="kingdomGate"')&&html.includes('دخول المملكة')&&html.includes('id="enterKingdom"'),'royal entry gate and explicit enter action exist');
 check(js.includes('function initKingdomNavigation()')&&js.includes("$('main > section')")&&js.includes("document.body.classList.add('kingdom-routed')")&&css.includes('.kingdom-routed main>section.is-active'),'main sections navigate one at a time');
