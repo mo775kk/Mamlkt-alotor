@@ -7,7 +7,7 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const exists=p=>fs.existsSync(path.join(root,p));
 let passed=0,failed=0;
 function check(ok,label){if(ok){passed++;console.log('PASS '+label)}else{failed++;console.error('FAIL '+label)}}
-const html=read('index.html'),css=read('style.css'),js=read('app.js'),manifest=JSON.parse(read('manifest.webmanifest'));
+const html=read('index.html'),css=read('style.css'),js=read('app.js'),sw=read('sw.js'),manifest=JSON.parse(read('manifest.webmanifest'));
 check((html.match(/<html\b/g)||[]).length===1&&(html.match(/<\/html>/g)||[]).length===1,'one complete HTML document');
 check(html.includes('lang="ar" dir="rtl"')&&html.includes('CROWN · MAISON DE PARFUM'),'Arabic RTL and store identity');
 const requiredSections=['home','siteIndex','oils','catalog','blend','oud','gifts','advisor','requests','admin','visit'];
