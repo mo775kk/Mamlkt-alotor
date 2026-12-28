@@ -35,9 +35,9 @@ check(js.includes('أحجام العبوة الأصلية حسب المصدر')&
 check(html.includes('id="adminQualityMetrics"')&&js.includes('function renderAdminProducts()')&&js.includes('مؤكد التوفر'),'admin page reports image, note, source, review, and availability coverage');
 check(css.includes('.admin-quality-metrics')&&css.includes('.quality-note'),'catalog quality metrics have responsive readable styling');
 check(manifest.display==='standalone'&&Array.isArray(manifest.icons)&&manifest.icons.length>=2&&manifest.icons.every(icon=>exists(icon.src)),'PWA manifest and every declared icon file are valid');
-const shellMatch=sw.match(/const SHELL=\\[(.*?)\\];/s);
-const shellEntries=shellMatch?[...shellMatch[1].matchAll(/'([^']+)'/g)].map(m=>m[1]):[];
-const shellPaths=shellEntries.map(v=>v.split('?')[0].replace(/^\\.\\//,''));
+const shellStart=sw.indexOf('const SHELL=['),shellEnd=sw.indexOf('];',shellStart);
+const shellEntries=shellStart>=0&&shellEnd>shellStart?[...sw.slice(shellStart+13,shellEnd).matchAll(/'([^']+)'/g)].map(m=>m[1]):[];
+const shellPaths=shellEntries.map(v=>v.split('?')[0].startsWith('./')?v.split('?')[0].slice(2):v.split('?')[0]);
 check(shellEntries.length>0&&new Set(shellEntries).size===shellEntries.length,'PWA offline shell has entries without duplicate URLs');
 check(shellPaths.every(exists),'every PWA offline shell asset exists in the repository');
 check(['./index.html','./style.css?v=royal-night-20261229-v12','./app.js?v=royal-pages-20261228','./ai-service.js?v=royal-entry-20261228','./manifest.webmanifest?v=store-controls-20261229-v13'].every(v=>shellEntries.includes(v)),'PWA offline shell references the current page, styles, scripts and manifest');
