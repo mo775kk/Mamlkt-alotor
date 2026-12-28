@@ -72,7 +72,7 @@ check(rows.filter(p=>p.imageSource&&p.image).length>=6,'selected product images 
 
 const pids=rows.map(p=>String(p.id||'')).filter(Boolean);check(pids.length===rows.length&&new Set(pids).size===pids.length,'canonical product ids are present and unique');
 const oil=JSON.parse(read('oil-catalog-public.json'));check(Array.isArray(oil.products)&&oil.products.length>0&&oil.products.every(p=>p.supplierCatalogItem===true),'supplier oil references remain in their dedicated source file');
-for(const file of ['app.js','sw.js']){try{execFileSync(process.execPath,['--check',path.join(root,file)],{stdio:'pipe'});check(true,`${file} syntax`)}catch{check(false,`${file} syntax`)}}
+for(const file of ['app.js','sw.js','supabase-config.js','supabase-cloud.js']){try{execFileSync(process.execPath,['--check',path.join(root,file)],{stdio:'pipe'});check(true,`${file} syntax`)}catch{check(false,`${file} syntax`)}}
 check(css.includes('pyramid-palace.svg')&&exists('assets/images/pyramid-palace.svg'),'illuminated pyramid palace artwork is present');
 check(js.includes('tomb-door-overlay')&&js.includes('index-card'),'directory stones open animated tomb chambers');
 check(css.includes('.tomb-door-frame')&&css.includes('.index-card:hover'),'stone doors and illuminated hover treatment are styled');
