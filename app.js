@@ -66,6 +66,24 @@
     const fs=$('#fontScaleValue'),cw=$('#contentWidthValue');if(fs)fs.textContent=s.fontScale+'%';if(cw)cw.textContent=s.contentWidth+'px';
     if(announce){try{localStorage.setItem(KEYS.settings,JSON.stringify(s));}catch{}const status=$('#settingsStatus');if(status)status.textContent='✓ تم تطبيق الإعدادات وحفظها على هذا الجهاز.';}
   }
+
+  function initKingdomNavigation(){
+    const gate=$('#kingdomGate'),enter=$('#enterKingdom');
+    const route=()=>{
+      const id=(location.hash||'#home').slice(1);
+      const target=document.getElementById(id==='top'?'home':id);
+      const sections=$('main > section');
+      sections.forEach(section=>section.classList.toggle('is-active',section===target));
+      document.body.classList.add('kingdom-routed');
+      if(gate)gate.hidden=true;
+    };
+    if(enter)enter.addEventListener('click',()=>{try{sessionStorage.setItem('mamlaka_entered_v1','1')}catch{};if(gate)gate.hidden=true;});
+    let entered=false;try{entered=sessionStorage.getItem('mamlaka_entered_v1')==='1'}catch{}
+    if(entered&&gate)gate.hidden=true;
+    window.addEventListener('hashchange',route);
+    route();
+    if(!entered&&gate)gate.hidden=false;
+  }
   function bindSettings(){
     const ids=['settingTheme','settingFontScale','settingContentWidth','settingImageFit','settingDensity','settingCorners'];
     const keys=['theme','fontScale','contentWidth','imageFit','density','corners'];
@@ -87,12 +105,11 @@
     $('#sendRequest')?.addEventListener('click',()=>{const name=$('#requestName')?.value.trim();if(!name){toast('اكتب اسم العطر أو الزيت أولًا.');$('#requestName')?.focus();return;}whatsapp(`طلب إضافة / توفير منتج من مملكة العطور\nالاسم: ${name}\nمعلومات إضافية: ${$('#requestInfo')?.value.trim()||'غير محددة'}\nيرجى مراجعة الاسم والتوفر والسعر قبل نشره.`);});
     $('#advisorAskAI')?.addEventListener('click',async()=>{const question=$('#advisorQuestion')?.value.trim();const status=$('#advisorAIStatus'),result=$('#advisorAIResult'),button=$('#advisorAskAI');if(!question){toast('اكتب وصف العطر الذي تبحث عنه أولًا.');$('#advisorQuestion')?.focus();return;}if(!window.MamlakaAI){if(status)status.textContent='ملف خدمة المستشار لم يتم تحميله.';return;}if(button)button.disabled=true;if(status)status.textContent='جاري تحليل طلبك ومقارنته ببيانات الكتالوج…';if(result){result.hidden=true;result.textContent='';}try{const response=await window.MamlakaAI.ask(question,state.products);if(!response){if(status)status.textContent='خدمة الرد الذكي لم تُربط بعد. يمكنك استخدام البحث المحلي أو إرسال تفضيلاتك للمتجر عبر واتساب.';return;}if(status)status.textContent='وصل رد المستشار الذكي. تأكد من السعر والتوفر مع المتجر قبل الطلب.';if(result){const names=response.recommendedProductIds.map(id=>state.products.find(p=>productId(p)===id)).filter(Boolean).map(p=>productName(p));result.textContent=response.answer+(names.length?'\n\nمنتجات من الكتالوج المشار إليها: '+names.join('، '):'');result.hidden=false;}}catch(error){if(status)status.textContent=error.message||'تعذر الاتصال بالمستشار الذكي الآن.';}finally{if(button)button.disabled=false;}});
     $('#saveAdvisorEndpoint')?.addEventListener('click',()=>{const input=$('#advisorEndpoint'),status=$('#advisorEndpointStatus');try{const saved=window.MamlakaAI?.saveEndpoint(input?.value||'');if(status)status.textContent=saved?'تم حفظ عنوان الخدمة على هذا الجهاز. اختبره من قسم المستشار.':'تم مسح عنوان الخدمة؛ سيعمل المستشار المحلي فقط.';toast(saved?'تم حفظ رابط خدمة المستشار.':'تم مسح رابط الخدمة.');}catch(error){if(status)status.textContent=error.message||'الرابط غير صالح.';}});
-    $('#advisorVoice')?.addEventListener('click',()=>{const Speech=window.SpeechRecognition||window.webkitSpeechRecognition,status=$('#advisorAIStatus');if(!Speech){if(status)status.textContent='الإملاء الصوتي غير مدعوم في هذا المتصفح. استخدم الكتابة أو لوحة الميكروفون في الهاتف.';return;}const recognition=new Speech();recognition.lang='ar-EG';recognition.interimResults=false;recognition.maxAlternatives=1;if(status)status.textContent='استمع إليك الآن…';recognition.onresult=e=>{const transcript=e.results?.[0]?.[0]?.transcript||'';const field=$('#advisorQuestion');if(field)field.value=transcript;if(status)status.textContent='تم تحويل كلامك إلى نص. اضغط «اسأل المستشار الذكي» لإرسال الطلب.';};recognition.onerror=()=>{if(status)status.textContent='لم نتمكن من التقاط الصوت. تحقق من إذن الميكروفون وحاول مرة أخرى.';};recognition.onend=()=>{};try{recognition.start();}catch{if(status)status.textContent='تعذر تشغيل الميكروفون الآن.';}});
     const endpointField=$('#advisorEndpoint');if(endpointField&&window.MamlakaAI)endpointField.value=window.MamlakaAI.getEndpoint();
     $('#advisorSend')?.addEventListener('click',()=>whatsapp(`أريد مساعدة في اختيار عطر\nالعائلة: ${$('#advisorFamily')?.value||'أي عائلة'}\nالفئة: ${$('#advisorGender')?.value||'للجنسين'}\nالقوة: ${$('#advisorStrength')?.value||'أي قوة'}\nاقترحوا عليّ المنتجات المتاحة المعتمدة مع السعر والحجم.`));
     $('#adminProductSearch')?.addEventListener('input',e=>{state.adminQuery=e.target.value;state.adminLimit=20;renderAdminProducts();});$('#adminCatalogType')?.addEventListener('change',e=>{state.adminType=e.target.value;state.adminLimit=20;renderAdminProducts();});$('#adminLoadMore')?.addEventListener('click',()=>{state.adminLimit+=20;renderAdminProducts();});$('#exportImageMap')?.addEventListener('click',()=>downloadJson('mamlaka-product-images.json',{products:state.products.map(p=>({id:productId(p),nameAr:p.nameAr,nameEn:p.nameEn||'',image:p.image||''})),oils:state.oilRefs.filter(p=>p&&p.supplierCatalogItem===true).map(p=>({id:productId(p),nameAr:p.nameAr,nameEn:p.nameEn||'',image:p.image||''})),exportedAt:new Date().toISOString()}));$('#exportProducts')?.addEventListener('click',()=>downloadJson('mamlaka-products-backup.json',state.products));$('#exportBackup')?.addEventListener('click',()=>downloadJson('mamlaka-local-backup.json',{products:state.products,cart:state.cart,wishlist:state.wish,exportedAt:new Date().toISOString()}));$('#importProducts')?.addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());const rows=mergedProducts(data);if(!rows.length)throw new Error('الملف لا يحتوي على قائمة منتجات صحيحة.');if(!confirm(`سيتم استبدال بيانات المنتجات المحلية بـ ${rows.length} سجل. هل أنشأت نسخة احتياطية وتريد المتابعة؟`))return;downloadJson('mamlaka-before-import-backup.json',state.products);state.products=rows;localStorage.setItem(KEYS.products,JSON.stringify(rows));renderProductCards();$('#adminMessage').textContent=`تم استيراد ${rows.length} سجل إلى هذا المتصفح. راجع حالات الاعتماد قبل عرض أي منتج.`;renderAdminProducts();toast('تم الاستيراد محليًا.');}catch(err){$('#adminMessage').textContent=err.message||'تعذر قراءة الملف.';}finally{e.target.value='';}});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeProduct();closeCart();}});
   }
-  function init(){state.cart=getCart();state.wish=getWish();bindSettings();bind();loadData();}
+  function init(){initKingdomNavigation();state.cart=getCart();state.wish=getWish();bindSettings();bind();loadData();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
