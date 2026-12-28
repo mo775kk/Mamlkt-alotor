@@ -571,3 +571,33 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
   html{scroll-behavior:auto}
   .index-card,.royal-hotspots a,.royal-order-hotspot{transition:none!important}
 }
+
+
+/* SECTION-ONLY CUSTOMER EXPERIENCE
+   A routed storefront must never render neighboring sections in the same view. */
+body.kingdom-routed main>section{display:none!important}
+body.kingdom-routed main>section.is-active{display:block!important}
+body.kingdom-routed main>section[aria-hidden="true"]{display:none!important}
+body.kingdom-routed .topline,
+body.kingdom-routed .site-header,
+body.kingdom-routed main>section:not(.is-active),
+body.kingdom-routed footer,
+body.kingdom-routed .site-footer{display:none!important}
+body.kingdom-routed #home.is-active{min-height:calc(100svh - 24px);display:block!important}
+body.kingdom-routed #home.is-active .royal-reference-hero{min-height:calc(100svh - 24px);aspect-ratio:auto}
+body.kingdom-routed #home.is-active .royal-hotspots{bottom:clamp(24px,6vh,64px)}
+body.kingdom-routed #siteIndex.is-active .section-head>p:last-child{max-width:620px;margin-inline:auto}
+body.kingdom-routed #siteIndex.is-active .index-grid{max-width:1050px;margin-inline:auto}
+body.kingdom-routed #siteIndex.is-active .index-card[href="#admin"]{display:none!important}
+body.kingdom-routed .section-toolbar{position:sticky;top:8px;z-index:30;width:min(100%,760px);margin:0 auto 22px;padding:7px 10px;gap:7px;background:rgba(12,14,20,.94);backdrop-filter:blur(12px)}
+body.kingdom-routed .section-tool-link,
+body.kingdom-routed .section-tool-button{min-height:36px;padding:6px 11px;font-size:.86rem}
+body.kingdom-routed main>section:not(#home):not(#siteIndex){min-height:calc(100svh - 20px)}
+@media(max-width:650px){
+ body.kingdom-routed #home.is-active .royal-reference-hero{min-height:calc(100svh - 24px)}
+ body.kingdom-routed #home.is-active .royal-hotspots{left:6%;right:6%;bottom:22px;gap:8px}
+ body.kingdom-routed #siteIndex.is-active .section-head{margin-bottom:16px}
+ body.kingdom-routed #siteIndex.is-active .index-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ body.kingdom-routed #siteIndex.is-active .index-card{min-height:128px}
+ body.kingdom-routed .section-toolbar{top:4px;margin-bottom:16px}
+}
