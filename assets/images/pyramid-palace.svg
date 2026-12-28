@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="قصر هرمي فرعوني مضيء لمملكة العطور">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#2c2015"/><stop offset="1" stop-color="#e5c98d"/></linearGradient>
+ <linearGradient id="stone" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".35" stop-color="#c99a4e"/><stop offset=".72" stop-color="#815323"/><stop offset="1" stop-color="#f4d88d"/></linearGradient>
+ <linearGradient id="lit" x2="0" y2="1"><stop stop-color="#fff9d5"/><stop offset=".4" stop-color="#ffc65a"/><stop offset="1" stop-color="#6d3c12"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#fff6c4" stop-opacity=".95"/><stop offset=".4" stop-color="#ffc45c" stop-opacity=".5"/><stop offset="1" stop-color="#ffb43b" stop-opacity="0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="22"/></filter>
+ <pattern id="blocks" width="150" height="76" patternUnits="userSpaceOnUse"><path d="M0 0H150M0 38H150M75 0V38M30 38V76M0 0V38" fill="none" stroke="#593711" stroke-opacity=".48" stroke-width="4"/><path d="M4 4H146M4 42H146" stroke="#fff1bd" stroke-opacity=".32" stroke-width="2"/></pattern>
+ <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1300" cy="145" r="220" fill="url(#glow)" filter="url(#blur)"/>
+<path d="M0 660L800 75 1600 660Z" fill="url(#stone)" stroke="#ffdc83" stroke-width="10"/>
+<path d="M0 660L800 75 1600 660Z" fill="url(#blocks)" opacity=".85"/>
+<path d="M70 640L800 120 1530 640" fill="none" stroke="#fff0b0" stroke-width="12" opacity=".55"/>
+<path d="M215 645L800 225 1385 645Z" fill="#5b3918" stroke="#e8b65a" stroke-width="12"/>
+<path d="M215 645L800 225 1385 645Z" fill="url(#blocks)" opacity=".6"/>
+<ellipse cx="800" cy="670" rx="520" ry="110" fill="#ffbf52" opacity=".38" filter="url(#blur)"/>
+<path d="M500 850V590Q500 430 800 430Q1100 430 1100 590V850Z" fill="#3c250f" stroke="#f6ca72" stroke-width="14"/>
+<path d="M550 850V605Q550 485 800 485Q1050 485 1050 605V850Z" fill="url(#lit)" stroke="#ffefbd" stroke-width="9"/>
+<path d="M600 850V615Q600 520 800 520Q1000 520 1000 615V850Z" fill="#291a0d"/>
+<path d="M640 850V635Q640 550 800 550Q960 550 960 635V850Z" fill="#a96f28" stroke="#ffe6a0" stroke-width="7"/>
+<path d="M685 850V650Q685 590 800 590Q915 590 915 650V850Z" fill="#1c140d"/>
+<g fill="none" stroke="#f4cf79" stroke-width="9" opacity=".9"><path d="M520 590V850M1080 590V850M570 565V850M1030 565V850"/><path d="M500 590Q800 360 1100 590"/></g>
+<g fill="#ffdf8a"><circle cx="540" cy="570" r="10"/><circle cx="1060" cy="570" r="10"/><circle cx="800" cy="470" r="15"/></g>
+<g fill="#ffe7a7" opacity=".8"><path d="M0 735H1600V900H0Z" opacity=".08"/><path d="M0 760H1600M0 815H1600" stroke="#7d5525" stroke-width="3"/></g>
+<g transform="translate(800 345)"><path d="M-260 0H260L215 95H-215Z" fill="#3b2410" stroke="#eec36d" stroke-width="8"/><path d="M-245 8H245" stroke="#fff1bd" stroke-width="4"/><g fill="#f8d78c"><path d="M-190 22l18 30h-36zM-95 22l18 30h-36zM0 22l18 30h-36zM95 22l18 30h-36zM190 22l18 30h-36z"/></g></g>
+<g fill="#f5d38a" opacity=".8"><path d="M100 700h120v12H100zM1380 700h120v12h-120z"/></g>
+<g fill="#fff0b9" opacity=".65"><circle cx="250" cy="210" r="3"/><circle cx="410" cy="120" r="2"/><circle cx="1150" cy="190" r="3"/><circle cx="1450" cy="300" r="2"/></g>
+</svg>
