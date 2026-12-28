@@ -40,6 +40,7 @@ check(html.includes('id="kingdomGate"')&&html.includes('دخول المملكة'
 check(js.includes('function initKingdomNavigation()')&&js.includes("const sections=$('main > section')")&&js.includes("document.body.classList.add('kingdom-routed')")&&css.includes('.kingdom-routed main>section.is-active'),'main sections navigate one at a time');
 check(!html.includes('<audio')&&!html.includes('<video')&&!html.includes('advisorVoice')&&!js.includes('SpeechRecognition')&&js.includes('function bindAmbientMusic()')&&js.includes('AudioContext')&&js.includes('ambientMusic.stop()'),'music is opt-in, low-volume Web Audio and has no autoplay, audio files, or microphone access');
 
+check(['category-advisor.svg','category-search.svg','category-contact.svg','category-admin.svg'].every(file=>html.includes(file)&&exists('assets/images/'+file)),'all directory sections have dedicated artwork');
 const products=JSON.parse(read('data/products.json'));const rows=Array.isArray(products)?products:products.products;
 check(Array.isArray(rows)&&rows.length>0,'canonical product data loads');
 const enrichedNames=new Map(rows.filter(p=>p.productType==='ready'&&p.sourceUrl).map(p=>[p.nameAr,p]));
