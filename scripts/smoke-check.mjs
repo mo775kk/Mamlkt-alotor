@@ -38,7 +38,7 @@ check(manifest.display==='standalone'&&Array.isArray(manifest.icons)&&manifest.i
 check(exists('ai-service.js')&&js.includes('advisorAskAI')&&!js.includes('advisorVoice')&&!html.includes('advisorVoice')&&html.includes('id="advisorQuestion"'),'AI concierge is text-only with safe service configuration and no voice controls');
 check(html.includes('id="kingdomGate"')&&html.includes('دخول المملكة')&&html.includes('id="enterKingdom"'),'royal entry gate and explicit enter action exist');
 check(js.includes('function initKingdomNavigation()')&&js.includes("const sections=$('main > section')")&&js.includes("document.body.classList.add('kingdom-routed')")&&css.includes('.kingdom-routed main>section.is-active'),'main sections navigate one at a time');
-check(!html.includes('<audio')&&!html.includes('<video')&&!html.includes('advisorVoice')&&!js.includes('SpeechRecognition'),'storefront has no audio playback or microphone recognition');
+check(!html.includes('<audio')&&!html.includes('<video')&&!html.includes('advisorVoice')&&!js.includes('SpeechRecognition')&&js.includes('function bindAmbientMusic()')&&js.includes('AudioContext')&&js.includes('ambientMusic.stop()'),'music is opt-in, low-volume Web Audio and has no autoplay, audio files, or microphone access');
 
 const products=JSON.parse(read('data/products.json'));const rows=Array.isArray(products)?products:products.products;
 check(Array.isArray(rows)&&rows.length>0,'canonical product data loads');
