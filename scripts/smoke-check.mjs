@@ -14,7 +14,7 @@ const requiredSections=['home','siteIndex','oils','catalog','blend','oud','gifts
 check(requiredSections.every(id=>new RegExp(`id=["']${id}["']`).test(html)),'all primary store sections and index exist');
 check(html.includes('فهرس')&&html.includes('index-grid')&&html.includes('الزيوت العطرية'),'visible index directory and oils-first entry');
 check(['oilOrderType','oilOrderSize','oilOrderPrice','addOilOrder'].every(id=>html.includes(`id="${id}"`))&&js.includes('OIL_SPRAY_PRICE')&&js.includes('function addOilOrder()'),'oil size picker and both documented pricing tables are interactive');
-const localStyles=[...html.matchAll(/<link[^>]+href="([^"]+\.css(?:\?[^"]*)?)"/g)].map(m=>m[1]).filter(v=>!/^https?:\/\//i.test(v));check(localStyles.length===1&&localStyles[0]==='style.css?v=pharaonic-stone-20261228','single canonical local stylesheet');
+const localStyles=[...html.matchAll(/<link[^>]+href="([^"]+\.css(?:\?[^"]*)?)"/g)].map(m=>m[1]).filter(v=>!/^https?:\/\//i.test(v));check(localStyles.length===1&&localStyles[0]==='style.css?v=pyramid-tomb-20261228','single canonical local stylesheet');
 check((html.match(/<script[^>]+src=/g)||[]).length===2&&html.includes('src="app.js?v=royal-pages-20261228"')&&html.includes('src="ai-service.js?v=royal-entry-20261228"'),'single canonical storefront script');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);check(new Set(ids).size===ids.length,'no duplicate static HTML ids');
 const anchors=[...html.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);const idSet=new Set(ids);check(anchors.every(id=>idSet.has(id)),'all in-page links point to real sections');
@@ -64,6 +64,9 @@ check(rows.filter(p=>p.imageSource&&p.image).length>=6,'selected product images 
 const pids=rows.map(p=>String(p.id||'')).filter(Boolean);check(pids.length===rows.length&&new Set(pids).size===pids.length,'canonical product ids are present and unique');
 const oil=JSON.parse(read('oil-catalog-public.json'));check(Array.isArray(oil.products)&&oil.products.length>0&&oil.products.every(p=>p.supplierCatalogItem===true),'supplier oil references remain in their dedicated source file');
 for(const file of ['app.js','sw.js']){try{execFileSync(process.execPath,['--check',path.join(root,file)],{stdio:'pipe'});check(true,`${file} syntax`)}catch{check(false,`${file} syntax`)}}
+check(css.includes('pyramid-palace.svg')&&exists('assets/images/pyramid-palace.svg'),'illuminated pyramid palace artwork is present');
+check(js.includes('tomb-door-overlay')&&js.includes('index-card'),'directory stones open animated tomb chambers');
+check(css.includes('.tomb-door-frame')&&css.includes('.index-card:hover'),'stone doors and illuminated hover treatment are styled');
 check(!html.includes('site-unified.css')&&!html.includes('royal-rebirth.css')&&!html.includes('site-catalog.bundle.js'),'no old duplicate stylesheet or bundle is loaded');
 check(html.includes('id="siteControlCenter"')&&['settingTheme','settingFontScale','settingContentWidth','settingImageFit','settingDensity','settingCorners'].every(id=>html.includes(`id="${id}"`)),'store control center exposes all appearance controls');
 check(js.includes('function bindSettings()')&&js.includes('localStorage.setItem(KEYS.settings')&&js.includes('resetSiteSettings'),'appearance settings apply live, persist locally, and can be reset');
