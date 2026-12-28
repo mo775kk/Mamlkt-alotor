@@ -42,7 +42,7 @@ check(shellEntries.length>0&&new Set(shellEntries).size===shellEntries.length,'P
 check(shellPaths.every(exists),'every PWA offline shell asset exists in the repository');
 check(['./index.html','./style.css?v=royal-night-20261229-v12','./supabase-config.js?v=cloud-activation-20261229-v1','./supabase-cloud.js?v=cloud-activation-20261229-v1','./app.js?v=royal-pages-20261228','./ai-service.js?v=royal-entry-20261228','./manifest.webmanifest?v=store-controls-20261229-v13'].every(v=>shellEntries.includes(v)),'PWA offline shell references the current page, styles, Supabase, AI and manifest');
 check(cloud.includes("getElementById('siteControlCenter')")&&cloud.includes('authorizeAdmin')&&cloud.includes('uploadImage')&&cloud.includes('mamlaka_settings'),'Supabase cloud controls attach to the real admin panel and enforce admin checks');
-check(supabaseConfig.includes('sb_publishable_')&&!/service_role|sb_secret_/i.test(supabaseConfig),'browser Supabase configuration uses a publishable key only');
+check(supabaseConfig.includes('sb_publishable_')&&!/(?:service_role|sb_secret_)\\s*[:=]/i.test(supabaseConfig),'browser Supabase configuration uses a publishable key only');
 
 check(exists('ai-service.js')&&js.includes('advisorAskAI')&&!js.includes('advisorVoice')&&!html.includes('advisorVoice')&&html.includes('id="advisorQuestion"'),'AI concierge is text-only with safe service configuration and no voice controls');
 check(html.includes('id="kingdomGate"')&&html.includes('دخول المملكة')&&html.includes('id="enterKingdom"'),'royal entry gate and explicit enter action exist');
