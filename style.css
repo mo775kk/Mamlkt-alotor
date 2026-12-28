@@ -369,3 +369,28 @@ body.kingdom-routed #home.is-active .section-toolbar{background:rgba(255,249,237
  .kingdom-gate:before{width:92vw;height:43vh;transform:translate(-50%,-40%)}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+
+/* PYRAMID PALACE EXPERIENCE — luminous 3D stone and tomb-door navigation */
+.hero-image{background-image:linear-gradient(90deg,rgba(247,239,222,.06),rgba(247,239,222,.20)),url('assets/images/pyramid-palace.svg');background-size:cover;background-position:center 46%;filter:saturate(1.08)}
+.index-grid{perspective:1100px;gap:clamp(12px,2vw,22px)}
+.index-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid #b98a3d!important;border-radius:9px!important;background:linear-gradient(145deg,#f5e8ca 0%,#d9bd88 48%,#b88b4a 100%)!important;box-shadow:inset 0 1px 0 #fff8df,inset 0 -7px 15px rgba(94,58,20,.16),0 10px 22px rgba(72,48,19,.16)!important;transform:translateZ(0);transition:transform .35s ease,box-shadow .35s ease}
+.index-card:before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,246,216,.65);pointer-events:none;z-index:-1}
+.index-card:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 18%,rgba(255,255,255,.35) 42%,transparent 57%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
+.index-card:hover{transform:translateY(-7px) rotateX(2deg);box-shadow:inset 0 1px 0 #fff,inset 0 -7px 15px rgba(94,58,20,.16),0 18px 32px rgba(72,48,19,.25)!important}
+.index-card:hover:after{transform:translateX(120%)}
+.index-card b,.index-card small,.index-card .index-number,.index-card i{color:#39250e!important}
+.index-card img{filter:drop-shadow(0 5px 5px rgba(50,30,10,.25))}
+.tomb-door-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at center,#5b3c18 0%,#20180f 72%,#0c0b09 100%);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.tomb-door-overlay.is-visible{opacity:1;pointer-events:auto}
+.tomb-door-frame{width:min(560px,94vw);min-height:340px;position:relative;display:grid;place-items:center;text-align:center;padding:44px 28px;border:3px solid #d6a64e;border-radius:8px;background:linear-gradient(135deg,#d8bd83,#9d753b 48%,#e6d19c);box-shadow:0 0 0 8px rgba(218,171,82,.12),0 0 65px rgba(255,188,66,.55),inset 0 0 35px rgba(56,34,9,.5);transform:scale(.82);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tomb-door-frame:before{content:"";position:absolute;inset:12px;border:2px solid rgba(255,235,177,.7);background:repeating-linear-gradient(0deg,transparent 0 39px,rgba(77,48,16,.14) 40px 42px);pointer-events:none}
+.tomb-door-overlay.is-visible .tomb-door-frame{transform:scale(1)}
+.tomb-door-symbol{font-size:42px;color:#704719;text-shadow:0 0 18px #fff0b2}
+.tomb-door-frame h2{position:relative;margin:12px 0;color:#38240e;font-family:Amiri,serif;font-size:clamp(26px,6vw,42px)}
+.tomb-door-frame p{position:relative;max-width:38ch;margin:0 auto;color:#493116;line-height:1.9}
+.tomb-door-hint{display:inline-block;margin-top:22px;padding:9px 18px;border:1px solid #78521e;border-radius:4px;color:#422a0d;background:rgba(255,239,194,.55);font-weight:800}
+body.tomb-opening{overflow:hidden}
+body.tomb-opening main{filter:blur(2px);transform:scale(.99);transition:filter .3s,transform .3s}
+@media(max-width:700px){.index-grid{gap:12px}.index-card{min-height:110px}.tomb-door-frame{min-height:300px;padding:32px 20px}.hero-image{background-position: center;background-size:cover}}
+@media(prefers-reduced-motion:reduce){.index-card,.index-card:after,.tomb-door-overlay,.tomb-door-frame{transition:none!important}}

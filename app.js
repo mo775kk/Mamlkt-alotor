@@ -145,6 +145,29 @@
         return;
       }
       const link=target.closest('a[href^="#"]');
+      if(link&&link.classList.contains('index-card')){
+        const hash=link.getAttribute('href');
+        const id=hash.slice(1);
+        const chamber=document.getElementById(id);
+        if(chamber&&chamber.matches('main > section')){
+          event.preventDefault();
+          closeProduct();closeCart();
+          if(document.querySelector('.tomb-door-overlay'))return;
+          const heading=chamber.querySelector('.section-head h2')?.textContent?.trim()||link.querySelector('b')?.textContent?.trim()||'حجرة المملكة';
+          const description=chamber.querySelector('.section-head p:not(.eyebrow)')?.textContent?.trim()||'ادخل إلى هذا القسم واكتشف تفاصيله واختياراته.';
+          const overlay=document.createElement('div');
+          overlay.className='tomb-door-overlay';
+          overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label',heading);
+          overlay.innerHTML='<div class="tomb-door-frame"><div><div class="tomb-door-symbol" aria-hidden="true">☥</div><h2></h2><p></p><span class="tomb-door-hint">تُفتح بوابة الحجرة الآن…</span></div></div>';
+          overlay.querySelector('h2').textContent=heading;
+          overlay.querySelector('p').textContent=description;
+          document.body.append(overlay);document.body.classList.add('tomb-opening');
+          requestAnimationFrame(()=>overlay.classList.add('is-visible'));
+          const delay=window.matchMedia('(prefers-reduced-motion: reduce)').matches?80:950;
+          window.setTimeout(()=>{document.body.classList.remove('tomb-opening');overlay.classList.remove('is-visible');window.setTimeout(()=>overlay.remove(),360);if(location.hash===hash)route();else location.hash=hash;},delay);
+          return;
+        }
+      }
       if(!link)return;
       const hash=link.getAttribute('href');
       if(!hash||hash==='#')return;
