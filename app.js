@@ -79,7 +79,7 @@
 
   function initKingdomNavigation(){
     const gate=$('#kingdomGate'),enter=$('#enterKingdom');
-    const sectionList=()=>$('main > section');
+    const sectionList=()=>$$('main > section');
     const pageLabel=section=>{
       if(!section)return 'مملكة العطور';
       if(section.id==='home')return 'الرئيسية';
