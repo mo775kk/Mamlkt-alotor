@@ -216,3 +216,156 @@ body.kingdom-routed #home.is-active .section-toolbar{background:rgba(255,253,248
 .toast{background:#fffdf8;color:#29251d;border:1px solid #d9ceb7;box-shadow:0 8px 28px rgba(0,0,0,.12)}
 @media(max-width:900px){.main-nav a{background:#f0eadc}.site-header{background:rgba(255,253,248,.98)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+
+/* PHARAONIC LIMESTONE THEME — illuminated sandstone, carved stone, pyramid geometry */
+:root{
+ --bg:#f2ead9;--panel:#fff8e9;--panel2:#e8dcc3;
+ --gold:#a87922;--gold2:#76501a;--text:#30271c;--muted:#71624d;
+ --line:rgba(126,91,42,.30);--shadow:0 16px 38px rgba(75,54,28,.13);
+ color-scheme:light;
+}
+html,body{background:#f2ead9;color:var(--text)}
+body{
+ background-color:#f2ead9;
+ background-image:
+  repeating-linear-gradient(0deg,rgba(121,91,53,.025) 0 1px,transparent 1px 7px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.20) 0 1px,transparent 1px 11px),
+  linear-gradient(180deg,#fbf5e8 0%,#f2ead9 55%,#e9dcc2 100%);
+}
+.topline{background:#e7d8ba;color:#67491d;border-color:#c8b48b}
+.site-header{background:rgba(250,244,231,.97);border-color:#cbb78f;box-shadow:0 5px 22px rgba(75,54,28,.10)}
+.brand-mark{background:#f8efdc;border-color:#b58a45;color:#805b23}
+.brand b,.eyebrow,.hero-sub,.hero-divider{color:#76501b}
+.brand small,.brand em{color:#786a54}
+.main-nav a{color:#3c3022}
+.main-nav a:hover,.main-nav a:focus{color:#94671f}
+.icon-btn,.cart-btn,.menu-toggle{background:#fff8e9;color:#76501b;border-color:#cbb78f}
+.cart-btn,.btn-gold{background:linear-gradient(135deg,#f0d89b,#c99d4d);color:#352510;border-color:#a87922}
+.cart-btn span,.icon-btn span{background:#eadbbd;color:#69491a}
+.hero{
+ background:
+  linear-gradient(135deg,rgba(246,237,218,.94),rgba(224,207,172,.92));
+ border-color:#cbb78f;
+}
+.hero-image{
+ opacity:.46;filter:saturate(.72) sepia(.13) brightness(1.10);
+ background-image:linear-gradient(90deg,rgba(247,239,222,.08),rgba(247,239,222,.42) 30%,rgba(247,239,222,.90) 76%,#f7efde),url('assets/images/royal-hero.jpg');
+}
+.hero:after{
+ content:"";position:absolute;z-index:-1;inset-inline-start:4%;bottom:-2px;
+ width:clamp(170px,27vw,390px);height:clamp(145px,22vw,300px);
+ background:linear-gradient(145deg,rgba(173,132,65,.16),rgba(116,79,34,.06));
+ clip-path:polygon(50% 0,100% 100%,0 100%);
+ border-bottom:1px solid rgba(126,91,42,.22);pointer-events:none;
+}
+.hero h1{color:#30271c;text-shadow:0 1px rgba(255,255,255,.7)}
+.hero h1 span,.section-head h2 span{color:#94671f}
+.hero-desc{color:#514331}
+.trust-strip{background:#e9ddc5;border-color:#cdbb98}
+.trust-strip div{border-color:#d4c3a2}
+.trust-strip b{color:#805820}
+.alt-section{
+ background-color:#eee3ce;
+ background-image:repeating-linear-gradient(0deg,transparent 0 47px,rgba(131,101,60,.07) 48px 49px),repeating-linear-gradient(90deg,transparent 0 118px,rgba(131,101,60,.045) 119px 120px),linear-gradient(180deg,#eee3ce,#fbf5e8 48%,#eee3ce);
+ border-color:#d1bd96;
+}
+.section-head:after{background:linear-gradient(90deg,transparent,#a77a31,transparent);box-shadow:0 0 12px rgba(167,122,49,.15)}
+.notice-box,.price-rules,.builder-card,.advisor-card,.request-form,.feature-card,.gift-layout,.contact-card,.control-center,.setting-field{
+ background:linear-gradient(145deg,#fff9ed,#f0e5cf);
+ border-color:#d1bd96;box-shadow:0 8px 24px rgba(75,54,28,.07);
+}
+.notice-box b,.notice-icon,.price-rules b,.oil-order-head h3,.oil-order-crown,.admin-summary,.admin-product-data>b,.control-center-head h3,.setting-field>span{color:#76501b}
+.index-card{
+ background:linear-gradient(145deg,#fff9ed 0%,#eee1c7 100%);
+ border:1px solid #c9b184;box-shadow:inset 0 1px rgba(255,255,255,.9),0 8px 22px rgba(75,54,28,.08);
+}
+.index-card:before{border:1px solid rgba(126,91,42,.19);border-radius:10px}
+.index-card:after{
+ width:104px;height:104px;inset-inline-start:-48px;top:50%;
+ border:1px solid rgba(126,91,42,.13);border-radius:8px;transform:translateY(-50%) rotate(45deg);
+ box-shadow:0 0 0 10px rgba(126,91,42,.035),0 0 0 20px rgba(126,91,42,.02);
+}
+.index-card:hover,.index-card:focus-visible{border-color:#a87922;box-shadow:0 14px 28px rgba(75,54,28,.13)}
+.index-card b,.index-symbol,.index-card i,.index-card small{color:#76501b}
+.index-symbol{background:#f6eddc;border-color:#cbb78f}
+.index-number{color:rgba(105,73,26,.58)}
+.price-rules{border-color:#d0bc95}
+.price-rules span{background:#e9ddc5;color:#514331}
+.oil-order-card{background:linear-gradient(140deg,#fff8e9,#e8d8b8);border-color:#ad823d;box-shadow:0 12px 30px rgba(75,54,28,.10)}
+.oil-order-head p,.oil-order-summary small{color:#71624d}
+.oil-order-fields label,.builder-card label,.gift-layout label,.advisor-card label,.request-form label,.cart-drawer label{color:#76501b}
+input,select,textarea,.oil-order-fields input,.oil-order-fields select,.catalog-tools select,.builder-card select,.builder-card input,.builder-card textarea,.gift-layout select,.gift-layout input,.gift-layout textarea,.advisor-card select,.request-form input,.cart-drawer input,.cart-drawer select,.cart-drawer textarea,.search-field{
+ background:#fffaf0!important;color:#30271c!important;border-color:#cdbb98!important;
+}
+input::placeholder,textarea::placeholder{color:#94836a}
+.product-card{background:linear-gradient(155deg,#fff9ed,#f0e5d0);border-color:#d1bd96;box-shadow:0 7px 20px rgba(75,54,28,.08)}
+.product-visual{background:radial-gradient(circle at 50% 45%,#e5d4b1,#f8f0df 72%)}
+.product-info h3{color:#30271c}
+.product-info .english,.product-meta,.product-status.review{color:#71624d}
+.product-type{color:#76501b;background:#eee2ca;border-color:#d1bd96}
+.product-status,.heart-btn{color:#76501b}
+.heart-btn,.section-tool-link,.section-tool-button{background:#fff8e9;color:#76501b;border-color:#cbb78f}
+.btn-outline{background:#fff8e9;color:#76501b;border-color:#ad823d}
+.loading-card{background:#fff8e9;color:#71624d;border-color:#cbb78f}
+.section-back a,.footer-links a,.footer-links button{color:#76501b}
+.contact-card h3,.contact-card>span,.feature-card h3{color:#76501b}
+.contact-card p,.feature-card p{color:#71624d}
+.map-frame{border-color:#cbb78f}
+.map-frame iframe{filter:sepia(.12) saturate(.78) contrast(.96)}
+.site-footer{background:#e6d8bd;color:#3c3022;border-color:#cbb78f}
+.site-footer>p,.site-footer>small{color:#71624d}
+.admin-panel{background:#fff8e9;border-color:#cdbb98;box-shadow:var(--shadow)}
+.admin-toolbar select,.admin-product-row,.admin-product-data input,.admin-product-preview{background:#f0e5cf;color:#30271c;border-color:#d1bd96}
+.admin-product-data>small{color:#71624d}
+.note-pyramid{background:#eee3ce;border-color:#d1bd96}
+.note-level{background:#fff8e9}
+.note-level p,.note-profile{color:#514331}
+.note-level b,.note-pyramid h3,.note-footer small,.note-disclaimer{color:#76501b}
+.note-disclaimer{border-color:#d1bd96}
+.ai-concierge,.ai-endpoint-settings{background:linear-gradient(145deg,#fff9ed,#eee1c7);color:#30271c;border-color:#d1bd96}
+.ai-concierge p,.ai-endpoint-settings p,.ai-endpoint-settings small{color:#71624d}
+.ai-concierge textarea,.ai-endpoint-settings input,.ai-result{background:#fffaf0;color:#30271c;border-color:#cdbb98}
+.kingdom-gate{
+ position:fixed;
+ background:
+  radial-gradient(ellipse at 50% 42%,rgba(194,153,83,.22),transparent 40%),
+  repeating-linear-gradient(0deg,transparent 0 44px,rgba(119,88,49,.055) 45px 46px),
+  repeating-linear-gradient(90deg,transparent 0 104px,rgba(119,88,49,.035) 105px 106px),
+  linear-gradient(145deg,#fbf4e5,#e8d9bb);
+ color:#30271c;
+}
+.kingdom-gate:before{
+ content:"";position:absolute;z-index:0;left:50%;top:50%;transform:translate(-50%,-43%);
+ width:min(72vw,760px);height:min(60vh,470px);
+ background:repeating-linear-gradient(0deg,rgba(111,78,36,.11) 0 1px,transparent 1px 36px),linear-gradient(145deg,rgba(197,159,99,.18),rgba(125,87,43,.08));
+ clip-path:polygon(50% 0,100% 100%,0 100%);
+ filter:drop-shadow(0 18px 25px rgba(82,57,27,.12));pointer-events:none;
+}
+.kingdom-gate>*{position:relative;z-index:1}
+.gate-ornament{color:#76501b;border-color:#ad823d;background:rgba(255,249,237,.64);box-shadow:0 0 0 8px rgba(126,91,42,.045),0 0 45px rgba(126,91,42,.10);text-shadow:none}
+.gate-kicker,.gate-foot{color:#76501b}
+.kingdom-gate h1{color:#30271c}
+.kingdom-gate h1 span{color:#94671f}
+.gate-subtitle{color:#66543a}
+.gate-enter{background:linear-gradient(135deg,#f1dda9,#c89a4b);color:#352510;border-color:#a87922;box-shadow:0 8px 28px rgba(126,91,42,.18)}
+.ambient-music-toggle{background:rgba(255,248,233,.97);color:#76501b;border-color:#ad823d;box-shadow:0 6px 22px rgba(75,54,28,.14)}
+.ambient-music-toggle:hover,.ambient-music-toggle:focus-visible{background:#f2e5ca}
+.section-toolbar{background:linear-gradient(110deg,rgba(255,249,237,.98),rgba(235,224,202,.98));border-color:#d1bd96;box-shadow:0 8px 24px rgba(75,54,28,.09)}
+.section-tool-cart{background:linear-gradient(135deg,#f1dda9,#c89a4b);color:#352510;border-color:#a87922}
+.section-tool-cart span{background:#fff8e9;color:#76501b}
+body.kingdom-routed #home.is-active .section-toolbar{background:rgba(255,249,237,.94)}
+.modal-backdrop,.drawer-backdrop{background:rgba(47,35,19,.42)}
+.modal-card,.cart-drawer{background:#fff8e9;color:#30271c;border-color:#cdbb98}
+.modal-card input,.cart-drawer input,.cart-drawer textarea{background:#fffaf0!important;color:#30271c!important}
+.toast{background:#fff8e9;color:#30271c;border:1px solid #cdbb98;box-shadow:0 8px 28px rgba(75,54,28,.15)}
+@media(max-width:900px){
+ .main-nav a{background:#eee1c7}
+ .site-header{background:rgba(250,244,231,.98)}
+ .hero-image{background-image:linear-gradient(90deg,rgba(247,239,222,.20),rgba(247,239,222,.62) 40%,rgba(247,239,222,.95) 90%),url('assets/images/royal-hero.jpg')}
+}
+@media(max-width:520px){
+ .hero:after{inset-inline-start:-8%;width:160px;height:140px;opacity:.65}
+ .kingdom-gate:before{width:92vw;height:43vh;transform:translate(-50%,-40%)}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
