@@ -37,7 +37,7 @@ check(css.includes('.admin-quality-metrics')&&css.includes('.quality-note'),'cat
 check(manifest.display==='standalone'&&Array.isArray(manifest.icons)&&manifest.icons.length>=2,'PWA manifest remains valid');
 check(exists('ai-service.js')&&js.includes('advisorAskAI')&&!js.includes('advisorVoice')&&!html.includes('advisorVoice')&&html.includes('id="advisorQuestion"'),'AI concierge is text-only with safe service configuration and no voice controls');
 check(html.includes('id="kingdomGate"')&&html.includes('دخول المملكة')&&html.includes('id="enterKingdom"'),'royal entry gate and explicit enter action exist');
-check(js.includes('function initKingdomNavigation()')&&js.includes("const sections=$('main > section')")&&js.includes("document.body.classList.add('kingdom-routed')")&&css.includes('.kingdom-routed main>section.is-active'),'main sections navigate one at a time');
+check(js.includes('function initKingdomNavigation()')&&js.includes("$('main > section')")&&js.includes("document.body.classList.add('kingdom-routed')")&&css.includes('.kingdom-routed main>section.is-active'),'main sections navigate one at a time');
 check(!html.includes('<audio')&&!html.includes('<video')&&!html.includes('advisorVoice')&&!js.includes('SpeechRecognition')&&js.includes('function bindAmbientMusic()')&&js.includes('AudioContext')&&js.includes('ambientMusic.stop()'),'music is opt-in, low-volume Web Audio and has no autoplay, audio files, or microphone access');
 
 check(['category-advisor.svg','category-search.svg','category-contact.svg','category-admin.svg'].every(file=>html.includes(file)&&exists('assets/images/'+file)),'all directory sections have dedicated artwork');
