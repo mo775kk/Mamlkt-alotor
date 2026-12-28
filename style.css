@@ -81,3 +81,20 @@
 .ai-endpoint-settings{margin-top:24px}
 .ai-endpoint-settings small{display:block;margin-top:10px}
 @media(max-width:520px){.ai-concierge,.ai-endpoint-settings{padding:14px}.ai-concierge-actions{flex-direction:column}.ai-concierge-actions .btn{width:100%}}
+
+
+/* Royal entry gate and one-section-at-a-time navigation */
+.kingdom-gate{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2vh,20px);padding:24px;text-align:center;overflow:auto;background:radial-gradient(ellipse at 50% 43%,rgba(160,119,35,.18),transparent 38%),radial-gradient(ellipse at 50% 100%,rgba(212,175,55,.09),transparent 48%),#050504;color:#f5e7bd}
+.kingdom-gate[hidden]{display:none!important}
+.gate-ornament{display:grid;place-items:center;width:clamp(76px,15vw,116px);aspect-ratio:1;border:1px solid rgba(212,175,55,.72);border-radius:50%;color:#f1d77a;font-size:clamp(3rem,9vw,5.4rem);text-shadow:0 0 28px rgba(212,175,55,.4);box-shadow:0 0 0 8px rgba(212,175,55,.035),0 0 45px rgba(212,175,55,.12)}
+.gate-kicker,.gate-foot{margin:0;color:#c6a85b;letter-spacing:.2em;font:600 .72rem "Cormorant Garamond",serif}
+.kingdom-gate h1{margin:0;color:#f7e7bd;font:700 clamp(2.8rem,9vw,5.6rem) Amiri,serif;line-height:1.2}
+.kingdom-gate h1 span{color:#d4af37}
+.gate-subtitle{margin:0;color:#d9cba9;font-size:clamp(1rem,3vw,1.35rem)}
+.gate-enter{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-width:min(270px,85vw);min-height:58px;margin-top:12px;padding:12px 28px;border:1px solid #d4af37;border-radius:3px;background:linear-gradient(135deg,#d8b95f,#9a7224);color:#100d06;font:800 1.15rem Tajawal,sans-serif;text-decoration:none;box-shadow:0 8px 32px rgba(212,175,55,.17);transition:transform .2s,box-shadow .2s}
+.gate-enter:hover,.gate-enter:focus-visible{transform:translateY(-2px);box-shadow:0 12px 38px rgba(212,175,55,.28)}
+.gate-foot{margin-top:18px;font-size:.62rem;letter-spacing:.24em}
+.kingdom-routed main>section{display:none}
+.kingdom-routed main>section.is-active{display:block;animation:kingdomReveal .24s ease-out}
+@keyframes kingdomReveal{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.gate-enter{transition:none}.kingdom-routed main>section.is-active{animation:none}}
