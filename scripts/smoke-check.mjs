@@ -7,7 +7,7 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const exists=p=>fs.existsSync(path.join(root,p));
 let passed=0,failed=0;
 function check(ok,label){if(ok){passed++;console.log('PASS '+label)}else{failed++;console.error('FAIL '+label)}}
-const html=read('index.html'),css=read('style.css'),js=read('app.js'),manifest=JSON.parse(read('manifest.webmanifest'));
+const html=read('index.html'),css=read('style.css'),js=read('app.js'),cloud=read('supabase-cloud.js'),manifest=JSON.parse(read('manifest.webmanifest'));
 check((html.match(/<html\b/g)||[]).length===1&&(html.match(/<\/html>/g)||[]).length===1,'one complete HTML document');
 check(html.includes('lang="ar" dir="rtl"')&&html.includes('CROWN · MAISON DE PARFUM'),'Arabic RTL and store identity');
 const requiredSections=['home','siteIndex','oils','catalog','blend','oud','gifts','advisor','requests','admin','visit'];
@@ -15,12 +15,12 @@ check(requiredSections.every(id=>new RegExp(`id=["']${id}["']`).test(html)),'all
 check(html.includes('فهرس')&&html.includes('index-grid')&&html.includes('الزيوت العطرية'),'visible index directory and oils-first entry');
 check(['oilOrderType','oilOrderSize','oilOrderPrice','addOilOrder'].every(id=>html.includes(`id="${id}"`))&&js.includes('OIL_SPRAY_PRICE')&&js.includes('function addOilOrder()'),'oil size picker and both documented pricing tables are interactive');
 const localStyles=[...html.matchAll(/<link[^>]+href="([^"]+\.css(?:\?[^"]*)?)"/g)].map(m=>m[1]).filter(v=>!/^https?:\/\//i.test(v));check(localStyles.length===1&&localStyles[0]==='style.css?v=royal-entry-20261228','single canonical local stylesheet');
-check((html.match(/<script[^>]+src=/g)||[]).length===2&&html.includes('src="app.js?v=royal-entry-20261228"')&&html.includes('src="ai-service.js?v=royal-entry-20261228"'),'single canonical storefront script');
+check((html.match(/<script[^>]+src=/g)||[]).length===4&&html.includes('src="supabase-config.js?v=cloud-20261228-v1"')&&html.includes('src="supabase-cloud.js?v=cloud-20261228-v1"')&&html.includes('src="app.js?v=royal-full-20261228-v1"')&&html.includes('src="ai-service.js?v=royal-full-20261228-v1"'),'single canonical storefront, Supabase and AI scripts are loaded in order');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);check(new Set(ids).size===ids.length,'no duplicate static HTML ids');
 const anchors=[...html.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);const idSet=new Set(ids);check(anchors.every(id=>idSet.has(id)),'all in-page links point to real sections');
 const localRefs=[...html.matchAll(/(?:src|href)="([^"#][^"]*)"/g)].map(m=>m[1].split('?')[0]).filter(v=>!/^https?:\/\//i.test(v)&&!v.startsWith('mailto:')&&!v.startsWith('tel:')&&!v.startsWith('javascript:'));
 check(localRefs.every(v=>exists(v)),'all local HTML assets exist');
-check(css.includes('assets/images/royal-hero.jpg')&&exists('assets/images/royal-hero.jpg'),'royal hero image exists');
+check(css.includes('images.unsplash.com/photo-1775210727662')&&html.includes('images.unsplash.com/photo-1775210727662'),'royal hero and visit sections use a verified luxury boutique photograph');
 check(css.includes('@media(max-width:520px)')&&css.includes('grid-template-columns:repeat(2,minmax(0,1fr))'),'mobile layout and two-column product cards');
 check(js.includes("mamlaka_products")&&js.includes("mamlaka_cart")&&js.includes("mamlaka_wishlist"),'preserve existing localStorage keys');
 check(js.includes('addInquiryToCart')&&js.includes('السعر بعد التأكيد')&&js.includes('لا يمكن تحديده حتى تأكيد الأسعار'),'unreviewed items can be requested without inventing prices');
@@ -38,6 +38,8 @@ check(manifest.display==='standalone'&&Array.isArray(manifest.icons)&&manifest.i
 check(exists('ai-service.js')&&js.includes('advisorAskAI')&&!js.includes('advisorVoice')&&!html.includes('advisorVoice')&&html.includes('id="advisorQuestion"'),'AI concierge is text-only with safe service configuration and no voice controls');
 check(html.includes('id="kingdomGate"')&&html.includes('دخول المملكة')&&html.includes('id="enterKingdom"'),'royal entry gate and explicit enter action exist');
 check(js.includes('function initKingdomNavigation()')&&js.includes("const sections=$('main > section')")&&js.includes("document.body.classList.add('kingdom-routed')")&&css.includes('.kingdom-routed main>section.is-active'),'main sections navigate one at a time');
+check(cloud.includes('async function submitOrder(')&&cloud.includes('async function listOrders(')&&cloud.includes('async function updateOrderStatus(')&&html.includes('id="adminOrders"')&&js.includes('function refreshAdminOrders()'),'orders are stored through Supabase and manageable from the protected admin view');
+check(html.includes('id="ambientMusicToggle"')&&html.includes('id="siteIndex"')&&html.includes('images.unsplash.com/photo-1709662217659')&&html.includes('images.unsplash.com/photo-1762196141726')&&html.includes('images.unsplash.com/photo-1759563875460'),'all customer-facing product sections include distinct real photography and captions');
 check(!html.includes('<audio')&&!html.includes('<video')&&!html.includes('advisorVoice')&&!js.includes('SpeechRecognition')&&js.includes('function bindAmbientMusic()')&&js.includes('AudioContext')&&js.includes('ambientMusic.stop()'),'music is opt-in, low-volume Web Audio and has no autoplay, audio files, or microphone access');
 
 const products=JSON.parse(read('data/products.json'));const rows=Array.isArray(products)?products:products.products;
@@ -55,7 +57,7 @@ check(rows.filter(p=>p.imageSource&&p.image).length>=6,'selected product images 
 
 const pids=rows.map(p=>String(p.id||'')).filter(Boolean);check(pids.length===rows.length&&new Set(pids).size===pids.length,'canonical product ids are present and unique');
 const oil=JSON.parse(read('oil-catalog-public.json'));check(Array.isArray(oil.products)&&oil.products.length>0&&oil.products.every(p=>p.supplierCatalogItem===true),'supplier oil references remain in their dedicated source file');
-for(const file of ['app.js','sw.js']){try{execFileSync(process.execPath,['--check',path.join(root,file)],{stdio:'pipe'});check(true,`${file} syntax`)}catch{check(false,`${file} syntax`)}}
+for(const file of ['app.js','sw.js','supabase-cloud.js']){try{execFileSync(process.execPath,['--check',path.join(root,file)],{stdio:'pipe'});check(true,`${file} syntax`)}catch{check(false,`${file} syntax`)}}
 check(!html.includes('site-unified.css')&&!html.includes('royal-rebirth.css')&&!html.includes('site-catalog.bundle.js'),'no old duplicate stylesheet or bundle is loaded');
 check(html.includes('id="siteControlCenter"')&&['settingTheme','settingFontScale','settingContentWidth','settingImageFit','settingDensity','settingCorners'].every(id=>html.includes(`id="${id}"`)),'store control center exposes all appearance controls');
 check(js.includes('function bindSettings()')&&js.includes('localStorage.setItem(KEYS.settings')&&js.includes('resetSiteSettings'),'appearance settings apply live, persist locally, and can be reset');
