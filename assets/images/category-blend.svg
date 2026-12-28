@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title desc">
+<title id="title">أدوات تركيب العطور</title><desc id="desc">زجاجة عطر مع قطارة وقمع صغير وتفاصيل ذهبية ملكية</desc>
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4c2"/><stop offset=".38" stop-color="#e2bf58"/><stop offset=".72" stop-color="#a87920"/><stop offset="1" stop-color="#f6dc85"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b88a32" stop-opacity=".62"/><stop offset=".45" stop-color="#241a0c" stop-opacity=".94"/><stop offset="1" stop-color="#090806"/></linearGradient>
+ <linearGradient id="liquid" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5d978"/><stop offset="1" stop-color="#9b6818"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="90" cy="90" r="79" fill="#151109" stroke="#8d6b2b" stroke-opacity=".7"/>
+<circle cx="90" cy="90" r="70" fill="none" stroke="#d4af37" stroke-opacity=".16" stroke-dasharray="2 5"/>
+<path d="M39 135c22 10 80 10 102 0" fill="none" stroke="url(#gold)" stroke-opacity=".42" stroke-width="1.5"/>
+<path d="M74 37h32v17l8 9v9H66v-9l8-9z" fill="url(#gold)" stroke="#fff0b2" stroke-width="1.4"/>
+<rect x="70" y="28" width="40" height="12" rx="3" fill="#2b1e0d" stroke="url(#gold)" stroke-width="2"/>
+<path d="M77 72h26c7 0 12 6 12 13v39c0 9-6 15-15 15H80c-9 0-15-6-15-15V85c0-7 5-13 12-13Z" fill="url(#glass)" stroke="url(#gold)" stroke-width="2.8"/>
+<path d="M70 104h46v20c0 7-5 12-12 12H82c-7 0-12-5-12-12z" fill="url(#liquid)" opacity=".78"/>
+<path d="M75 82h16" stroke="#fff2be" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+<path d="M90 85l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="url(#gold)" filter="url(#glow)"/>
+<path d="M42 51l8-7 36 37-8 8z" fill="#d8bd79" stroke="#fff0b2" stroke-width="1.5"/>
+<path d="M38 46l9-9 8 8-9 9z" fill="#382711" stroke="url(#gold)" stroke-width="2"/>
+<path d="M78 88l-5 10" stroke="#f5d978" stroke-width="2" stroke-linecap="round"/>
+<path d="M119 42h33l-11 17h-11z" fill="url(#gold)" stroke="#fff0b2" stroke-width="1.5"/>
+<path d="M132 59h7l-2 13h-3z" fill="#9b742b" stroke="#e8cd79" stroke-width="1.2"/>
+<path d="M135 74c-3 4-3 7 0 9 3-2 3-5 0-9Z" fill="#f1d77a"/>
+<path d="M43 111c-8-12-7-22 2-29 8 12 7 22-2 29Zm0 0c12-8 22-7 29 2-12 8-22 7-29-2Z" fill="#6d5628" stroke="url(#gold)" stroke-width="1.3"/>
+<circle cx="43" cy="111" r="3" fill="#f1d77a"/>
+<path d="M90 17v-5m0 156v-5M17 90h-5m156 0h-5" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+</svg>
