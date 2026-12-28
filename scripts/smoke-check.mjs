@@ -47,7 +47,8 @@ check(css.includes('body.kingdom-routed .site-header')&&css.includes('body.kingd
 check(js.includes("section.setAttribute('aria-hidden',String(!active))")&&js.includes("history.replaceState"),'section routing handles invalid destinations and accessibility state');
 check(js.includes("boot('buttons',bind)")&&js.includes("boot('catalog',()=>{loadData();})"),'startup isolates failures so one module cannot disable all page controls');
 check(html.includes('app.js?v=royal-pages-20261228')&&sw.includes('./app.js?v=royal-pages-20261228'),'new JavaScript release is loaded by the page and PWA cache');
-\nconst products=JSON.parse(read('data/products.json'));const rows=Array.isArray(products)?products:products.products;
+
+const products=JSON.parse(read('data/products.json'));const rows=Array.isArray(products)?products:products.products;
 check(Array.isArray(rows)&&rows.length>0,'canonical product data loads');
 const enrichedNames=new Map(rows.filter(p=>p.productType==='ready'&&p.sourceUrl).map(p=>[p.nameAr,p]));
 check(enrichedNames.get('كريد أفنتوس')?.topNotes?.includes('Calabrian Bergamot')&&enrichedNames.get('ليبرا')?.heartNotes?.includes('Orange Flower Absolute'),'Creed Aventus and YSL Libre use exact official note pyramids');
