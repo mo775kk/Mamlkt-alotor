@@ -106,3 +106,20 @@
 .ambient-music-toggle.is-playing{border-color:#f1d77a;box-shadow:0 0 18px rgba(212,175,55,.2)}
 @media(max-width:520px){.ambient-music-toggle{inset-inline-start:10px;bottom:10px;min-height:40px;padding:8px 12px;font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){.ambient-music-toggle{transition:none}}
+
+/* Isolated section pages: show one destination and its own navigation only */
+body.kingdom-routed .topline,
+body.kingdom-routed .site-header,
+body.kingdom-routed .site-footer{display:none!important}
+body.kingdom-routed main{min-height:100dvh}
+body.kingdom-routed main>section{display:none!important}
+body.kingdom-routed main>section.is-active{display:block!important;min-height:100dvh;animation:kingdomReveal .24s ease-out}
+body.kingdom-routed main>section[aria-hidden="true"]{visibility:hidden;pointer-events:none}
+.section-toolbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;max-width:1180px;margin:0 auto 24px;padding:12px clamp(12px,4vw,34px);border:1px solid rgba(212,175,55,.25);border-radius:0 0 16px 16px;background:linear-gradient(110deg,rgba(22,18,10,.98),rgba(8,8,7,.98));box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.section-tool-link,.section-tool-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:7px 13px;border:1px solid rgba(212,175,55,.35);border-radius:9px;background:transparent;color:var(--gold2);font:700 .9rem Tajawal,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.section-tool-link:focus-visible,.section-tool-button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.section-tool-cart{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171205;border-color:var(--gold);font-weight:800}
+.section-tool-cart span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:20px;background:#080807;color:var(--gold2);font-size:.78rem}
+body.kingdom-routed #home.is-active .section-toolbar{position:absolute;top:10px;inset-inline:0;margin-inline:auto;width:min(1180px,calc(100% - 24px));background:rgba(8,8,7,.78);backdrop-filter:blur(10px)}
+body.kingdom-routed #home.is-active{position:relative}
+@media(max-width:520px){.section-toolbar{gap:6px;padding:9px 7px;margin-bottom:18px;border-radius:0 0 12px 12px}.section-tool-link,.section-tool-button{min-height:38px;padding:6px 9px;font-size:.79rem}body.kingdom-routed #home.is-active .section-toolbar{top:8px}}
