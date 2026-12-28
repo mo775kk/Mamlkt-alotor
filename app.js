@@ -38,8 +38,8 @@
   function openCart(){const b=$('#cartBackdrop');if(b){b.hidden=false;document.body.classList.add('locked');renderCart();}}
   function closeCart(){const b=$('#cartBackdrop');if(b)b.hidden=true;document.body.classList.remove('locked');}
   function renderCart(){const el=$('#cartItems');if(!el)return;if(!state.cart.length){el.innerHTML='<div class="loading-card">السلة فارغة حاليًا. اختر منتجًا معتمدًا لإضافته.</div>';}else{el.innerHTML=state.cart.map(x=>`<div class="cart-line"><div><b>${esc(x.name)}</b><small>${esc(x.size)} · ${x.inquiry||!Number.isFinite(Number(x.price))?'السعر بعد التأكيد':money(x.price)+' للقطعة'}</small><small>الإجمالي: ${x.inquiry||!Number.isFinite(Number(x.price))?'يحدد بعد التأكيد':money(x.price*x.qty)}</small></div><div class="quantity-controls"><button data-qty="-1" data-key="${esc(x.key)}" aria-label="تقليل الكمية">−</button><span>${x.qty}</span><button data-qty="1" data-key="${esc(x.key)}" aria-label="زيادة الكمية">+</button><button data-remove="${esc(x.key)}" aria-label="حذف المنتج">×</button></div></div>`).join('');}const hasUnknown=state.cart.some(x=>x.inquiry||!Number.isFinite(Number(x.price)));const total=state.cart.reduce((sum,x)=>sum+(Number.isFinite(Number(x.price))?Number(x.price)*Number(x.qty):0),0);if($('#cartTotal'))$('#cartTotal').textContent=hasUnknown?'يحدد بعد تأكيد المنتجات':money(total);}
-  function updateCartCount(){const n=state.cart.reduce((sum,x)=>sum+Number(x.qty||1),0);if($('#cartCount'))$('#cartCount').textContent=String(n);}
-  function updateWishCount(){if($('#wishCount'))$('#wishCount').textContent=String(state.wish.length);}
+  function updateCartCount(){const n=state.cart.reduce((sum,x)=>sum+Number(x.qty||1),0);if($('#cartCount'))$('#cartCount').textContent=String(n);if($('#sectionCartCount'))$('#sectionCartCount').textContent=String(n);}
+  function updateWishCount(){if($('#wishCount'))$('#wishCount').textContent=String(state.wish.length);const count=$('#sectionWishCount');if(count)count.textContent=String(state.wish.length);}
   function toggleWish(id){const i=state.wish.indexOf(id);if(i>=0)state.wish.splice(i,1);else state.wish.push(id);saveWish();renderOilCards();renderProductCards();toast(i>=0?'أزيل من المفضلة':'أضيف إلى المفضلة');}
   function showWishlist(){const ids=new Set(state.wish);const rows=[...state.products,...state.oilRefs].filter(p=>ids.has(productId(p)));if(!rows.length){toast('قائمة المفضلة فارغة.');return;}const names=rows.map(p=>`• ${productName(p)}${isApproved(p)?' — '+money(p.price):' — يحتاج تأكيد السعر والتوفر'}`).join('\n');whatsapp(`قائمة المنتجات التي أريد الاستفسار عنها:\n${names}`);}
   function sendCheckout(){if(!state.cart.length){toast('السلة فارغة.');return;}const name=$('#customerName')?.value.trim()||'غير مذكور',phone=$('#customerPhone')?.value.trim()||'غير مذكور',address=$('#customerAddress')?.value.trim()||'غير مذكور';const lines=state.cart.map(x=>`• ${x.name} — ${x.size} — عدد ${x.qty} — ${x.inquiry||!Number.isFinite(Number(x.price))?'السعر والتوفر يحتاجان تأكيدًا':money(x.price*x.qty)}`).join('\n');const hasUnknown=state.cart.some(x=>x.inquiry||!Number.isFinite(Number(x.price)));const total=state.cart.reduce((sum,x)=>sum+(Number.isFinite(Number(x.price))?x.price*x.qty:0),0);whatsapp(`طلب من متجر مملكة العطور\nالاسم: ${name}\nهاتف العميل: ${phone}\nالعنوان: ${address}\n\n${lines}\n\nالإجمالي التقديري: ${hasUnknown?'لا يمكن تحديده حتى تأكيد الأسعار':money(total)}\nأرجو تأكيد التوفر والسعر النهائي قبل تجهيز الطلب.`);}
@@ -79,18 +79,84 @@
 
   function initKingdomNavigation(){
     const gate=$('#kingdomGate'),enter=$('#enterKingdom');
+    const sectionList=()=>$('main > section');
+    const pageLabel=section=>{
+      if(!section)return 'مملكة العطور';
+      if(section.id==='home')return 'الرئيسية';
+      const heading=section.querySelector('.section-head h2');
+      return (heading?.textContent||section.id).replace(/\\s+/g,' ').trim();
+    };
+    const ensurePageToolbar=section=>{
+      if(!section)return;
+      let bar=section.querySelector(':scope > .section-toolbar');
+      if(!bar){
+        bar=document.createElement('nav');
+        bar.className='section-toolbar';
+        bar.setAttribute('aria-label','التنقل داخل مملكة العطور');
+        section.prepend(bar);
+      }
+      bar.innerHTML='<a class="section-tool-link" href="#siteIndex">فهرس المملكة</a><a class="section-tool-link" href="#home">الرئيسية</a><button class="section-tool-button" type="button" data-kingdom-action="search">بحث</button><button class="section-tool-button" type="button" data-kingdom-action="wishlist">المفضلة</button><button class="section-tool-button section-tool-cart" type="button" data-kingdom-action="cart">السلة <span id="sectionCartCount">0</span></button>';
+      const label=pageLabel(section);
+      section.setAttribute('aria-label',label);
+    };
     const route=()=>{
-      const id=(location.hash||'#home').slice(1);
-      const target=document.getElementById(id==='top'?'home':id);
-      const sections=$('main > section');
-      sections.forEach(section=>section.classList.toggle('is-active',section===target));
+      const requested=(location.hash||'#home').slice(1);
+      const id=requested==='top'?'home':requested;
+      let target=document.getElementById(id);
+      if(!target||!target.matches('main > section')){
+        target=document.getElementById('siteIndex')||document.querySelector('main > section');
+        if(target&&requested!==target.id)history.replaceState(null,'','#'+target.id);
+      }
+      const sections=sectionList();
+      sections.forEach(section=>{
+        const active=section===target;
+        section.classList.toggle('is-active',active);
+        section.setAttribute('aria-hidden',String(!active));
+        if('inert' in section)section.inert=!active;
+      });
+      ensurePageToolbar(target);
       document.body.classList.add('kingdom-routed');
       if(gate)gate.hidden=true;
+      document.title=pageLabel(target)+' | مملكة العطور';
+      window.scrollTo({top:0,left:0,behavior:'auto'});
+      updateCartCount();
+      updateWishCount();
     };
-    if(enter)enter.addEventListener('click',()=>{try{sessionStorage.setItem('mamlaka_entered_v1','1')}catch{};if(gate)gate.hidden=true;});
-    let entered=false;try{entered=sessionStorage.getItem('mamlaka_entered_v1')==='1'}catch{}
-    if(entered&&gate)gate.hidden=true;
+    if(enter)enter.addEventListener('click',()=>{
+      try{sessionStorage.setItem('mamlaka_entered_v1','1')}catch{}
+      if(gate)gate.hidden=true;
+    });
+    let entered=false;
+    try{entered=sessionStorage.getItem('mamlaka_entered_v1')==='1'}catch{}
     window.addEventListener('hashchange',route);
+    window.addEventListener('popstate',route);
+    document.addEventListener('click',event=>{
+      const target=event.target instanceof Element?event.target:null;
+      if(!target)return;
+      const action=target.closest('[data-kingdom-action]');
+      if(action){
+        event.preventDefault();
+        if(action.dataset.kingdomAction==='cart')openCart();
+        if(action.dataset.kingdomAction==='wishlist')showWishlist();
+        if(action.dataset.kingdomAction==='search'){
+          if(location.hash!=='#catalog')location.hash='#catalog';else route();
+          window.setTimeout(()=>$('#productSearch')?.focus(),80);
+        }
+        return;
+      }
+      const link=target.closest('a[href^="#"]');
+      if(!link)return;
+      const hash=link.getAttribute('href');
+      if(!hash||hash==='#')return;
+      const id=hash.slice(1)==='top'?'home':hash.slice(1);
+      const next=document.getElementById(id);
+      if(!next||!next.matches('main > section'))return;
+      event.preventDefault();
+      closeProduct();
+      closeCart();
+      if(id==='siteIndex'&&gate){try{sessionStorage.setItem('mamlaka_entered_v1','1')}catch{}gate.hidden=true;}
+      if(location.hash===hash)route();else location.hash=hash;
+    });
     route();
     if(!entered&&gate)gate.hidden=false;
   }
@@ -120,6 +186,15 @@
     $('#adminProductSearch')?.addEventListener('input',e=>{state.adminQuery=e.target.value;state.adminLimit=20;renderAdminProducts();});$('#adminCatalogType')?.addEventListener('change',e=>{state.adminType=e.target.value;state.adminLimit=20;renderAdminProducts();});$('#adminLoadMore')?.addEventListener('click',()=>{state.adminLimit+=20;renderAdminProducts();});$('#exportImageMap')?.addEventListener('click',()=>downloadJson('mamlaka-product-images.json',{products:state.products.map(p=>({id:productId(p),nameAr:p.nameAr,nameEn:p.nameEn||'',image:p.image||''})),oils:state.oilRefs.filter(p=>p&&p.supplierCatalogItem===true).map(p=>({id:productId(p),nameAr:p.nameAr,nameEn:p.nameEn||'',image:p.image||''})),exportedAt:new Date().toISOString()}));$('#exportProducts')?.addEventListener('click',()=>downloadJson('mamlaka-products-backup.json',state.products));$('#exportBackup')?.addEventListener('click',()=>downloadJson('mamlaka-local-backup.json',{products:state.products,cart:state.cart,wishlist:state.wish,exportedAt:new Date().toISOString()}));$('#importProducts')?.addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());const rows=mergedProducts(data);if(!rows.length)throw new Error('الملف لا يحتوي على قائمة منتجات صحيحة.');if(!confirm(`سيتم استبدال بيانات المنتجات المحلية بـ ${rows.length} سجل. هل أنشأت نسخة احتياطية وتريد المتابعة؟`))return;downloadJson('mamlaka-before-import-backup.json',state.products);state.products=rows;localStorage.setItem(KEYS.products,JSON.stringify(rows));renderProductCards();$('#adminMessage').textContent=`تم استيراد ${rows.length} سجل إلى هذا المتصفح. راجع حالات الاعتماد قبل عرض أي منتج.`;renderAdminProducts();toast('تم الاستيراد محليًا.');}catch(err){$('#adminMessage').textContent=err.message||'تعذر قراءة الملف.';}finally{e.target.value='';}});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeProduct();closeCart();}});
   }
-  function init(){initKingdomNavigation();bindAmbientMusic();state.cart=getCart();state.wish=getWish();bindSettings();bind();loadData();}
+  function init(){
+    const boot=(name,task)=>{try{task();}catch(error){console.error('Mamlaka startup error:',name,error);toast('تعذر تشغيل جزء من الموقع: '+name+'؛ يمكنك متابعة استخدام بقية الأقسام.');}};
+    boot('navigation',initKingdomNavigation);
+    boot('music',bindAmbientMusic);
+    boot('cart',()=>{state.cart=getCart();});
+    boot('wishlist',()=>{state.wish=getWish();});
+    boot('settings',bindSettings);
+    boot('buttons',bind);
+    boot('catalog',()=>{loadData();});
+  }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
