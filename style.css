@@ -98,3 +98,11 @@
 .kingdom-routed main>section.is-active{display:block;animation:kingdomReveal .24s ease-out}
 @keyframes kingdomReveal{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.gate-enter{transition:none}.kingdom-routed main>section.is-active{animation:none}}
+
+
+/* Optional low-volume royal ambient music control */
+.ambient-music-toggle{position:fixed;z-index:210;inset-inline-start:16px;bottom:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 15px;border:1px solid rgba(212,175,55,.72);border-radius:999px;background:rgba(13,11,7,.94);color:#f1d77a;font:700 .86rem Tajawal,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer;backdrop-filter:blur(8px)}
+.ambient-music-toggle:hover,.ambient-music-toggle:focus-visible{background:#211a0d;outline:2px solid rgba(212,175,55,.35);outline-offset:2px}
+.ambient-music-toggle.is-playing{border-color:#f1d77a;box-shadow:0 0 18px rgba(212,175,55,.2)}
+@media(max-width:520px){.ambient-music-toggle{inset-inline-start:10px;bottom:10px;min-height:40px;padding:8px 12px;font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.ambient-music-toggle{transition:none}}
