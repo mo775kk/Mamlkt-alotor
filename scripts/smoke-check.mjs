@@ -14,8 +14,8 @@ const requiredSections=['home','siteIndex','oils','catalog','blend','oud','gifts
 check(requiredSections.every(id=>new RegExp(`id=["']${id}["']`).test(html)),'all primary store sections and index exist');
 check(html.includes('فهرس')&&html.includes('index-grid')&&html.includes('الزيوت العطرية'),'visible index directory and oils-first entry');
 check(['oilOrderType','oilOrderSize','oilOrderPrice','addOilOrder'].every(id=>html.includes(`id="${id}"`))&&js.includes('OIL_SPRAY_PRICE')&&js.includes('function addOilOrder()'),'oil size picker and both documented pricing tables are interactive');
-const localStyles=[...html.matchAll(/<link[^>]+href="([^"]+\.css(?:\?[^"]*)?)"/g)].map(m=>m[1]).filter(v=>!/^https?:\/\//i.test(v));check(localStyles.length===1&&localStyles[0]==='style.css?v=store-controls-20261105','single canonical local stylesheet');
-check((html.match(/<script[^>]+src=/g)||[]).length===1&&html.includes('src="app.js?v=store-controls-20261105"'),'single canonical storefront script');
+const localStyles=[...html.matchAll(/<link[^>]+href="([^"]+\.css(?:\?[^"]*)?)"/g)].map(m=>m[1]).filter(v=>!/^https?:\/\//i.test(v));check(localStyles.length===1&&localStyles[0]==='style.css?v=ai-concierge-20261228','single canonical local stylesheet');
+check((html.match(/<script[^>]+src=/g)||[]).length===1&&html.includes('src="app.js?v=ai-concierge-20261228"')&&html.includes('src="ai-service.js?v=ai-concierge-20261228"'),'single canonical storefront script');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);check(new Set(ids).size===ids.length,'no duplicate static HTML ids');
 const anchors=[...html.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);const idSet=new Set(ids);check(anchors.every(id=>idSet.has(id)),'all in-page links point to real sections');
 const localRefs=[...html.matchAll(/(?:src|href)="([^"#][^"]*)"/g)].map(m=>m[1].split('?')[0]).filter(v=>!/^https?:\/\//i.test(v)&&!v.startsWith('mailto:')&&!v.startsWith('tel:')&&!v.startsWith('javascript:'));
@@ -35,6 +35,7 @@ check(js.includes('أحجام العبوة الأصلية حسب المصدر')&
 check(html.includes('id="adminQualityMetrics"')&&js.includes('function renderAdminProducts()')&&js.includes('مؤكد التوفر'),'admin page reports image, note, source, review, and availability coverage');
 check(css.includes('.admin-quality-metrics')&&css.includes('.quality-note'),'catalog quality metrics have responsive readable styling');
 check(manifest.display==='standalone'&&Array.isArray(manifest.icons)&&manifest.icons.length>=2,'PWA manifest remains valid');
+check(exists('ai-service.js')&&js.includes('advisorAskAI')&&js.includes('advisorVoice')&&html.includes('id="advisorQuestion"'),'AI concierge, voice input and safe service configuration are integrated');
 const products=JSON.parse(read('data/products.json'));const rows=Array.isArray(products)?products:products.products;
 check(Array.isArray(rows)&&rows.length>0,'canonical product data loads');
 const enrichedNames=new Map(rows.filter(p=>p.productType==='ready'&&p.sourceUrl).map(p=>[p.nameAr,p]));
