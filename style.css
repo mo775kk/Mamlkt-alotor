@@ -66,3 +66,18 @@
 
 .admin-quality-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:14px 0}.quality-stat{display:flex;flex-direction:column;gap:2px;padding:12px;border:1px solid var(--line);border-radius:var(--card-radius,16px);background:var(--panel2);min-width:0}.quality-stat b{font:700 1.35rem Tajawal,sans-serif;color:var(--gold2);font-variant-numeric:tabular-nums}.quality-stat span{font-size:.82rem;color:var(--text)}.quality-note{grid-column:1/-1;margin:0;padding:8px 10px;border-inline-start:3px solid var(--gold);color:var(--muted);font-size:.83rem;line-height:1.6}
 @media(max-width:520px){.admin-quality-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.quality-stat{padding:9px}.quality-stat b{font-size:1.15rem}.quality-note{font-size:.78rem}}
+
+/* AI fragrance concierge — integrated responsive controls */
+.ai-concierge,.ai-endpoint-settings{max-width:920px;margin:18px auto;padding:20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#17140d,#090807);color:var(--text)}
+.ai-concierge-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ai-concierge-head>span{font-size:2rem;color:var(--gold2)}
+.ai-concierge h3,.ai-endpoint-settings h3{margin:0 0 5px;color:var(--gold2)}
+.ai-concierge p,.ai-endpoint-settings p,.ai-endpoint-settings small{color:var(--muted)}
+.ai-concierge label,.ai-endpoint-settings label{display:block;margin:12px 0 7px}
+.ai-concierge textarea,.ai-endpoint-settings input{display:block;width:100%;min-height:46px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#080807;color:var(--text);font:inherit;resize:vertical}
+.ai-concierge-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.ai-status{margin:12px 0 0;font-size:.9rem}
+.ai-result{white-space:pre-wrap;line-height:1.8;margin-top:12px;padding:14px;border-inline-start:3px solid var(--gold);border-radius:8px;background:#080807}
+.ai-endpoint-settings{margin-top:24px}
+.ai-endpoint-settings small{display:block;margin-top:10px}
+@media(max-width:520px){.ai-concierge,.ai-endpoint-settings{padding:14px}.ai-concierge-actions{flex-direction:column}.ai-concierge-actions .btn{width:100%}}
