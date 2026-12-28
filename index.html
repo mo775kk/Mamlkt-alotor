@@ -11,9 +11,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=ai-concierge-20261228">
+  <link rel="stylesheet" href="style.css?v=royal-entry-20261228">
 </head>
 <body>
+  <section class="kingdom-gate" id="kingdomGate" aria-label="بوابة دخول مملكة العطور">
+    <div class="gate-ornament" aria-hidden="true">♛</div>
+    <p class="gate-kicker">CROWN · MAISON DE PARFUM</p>
+    <h1>مملكة <span>العطور</span></h1>
+    <p class="gate-subtitle">حيث تبدأ حكاية عطرك</p>
+    <a class="gate-enter" id="enterKingdom" href="#siteIndex">دخول المملكة <span aria-hidden="true">←</span></a>
+    <p class="gate-foot">A ROYAL FRAGRANCE EXPERIENCE</p>
+  </section>
+
   <div class="topline"><span>♛ مملكة العطور</span><span>الإسكندرية · شارع خالد بن الوليد</span><span>يوميًا 10 ص – 12 م</span></div>
   <header class="site-header" id="top">
     <a class="brand" href="#home" aria-label="العودة للرئيسية"><span class="brand-mark">♛</span><span><b>مملكة العطور</b><small>MAMLKAT AL-OTOR</small><em>CROWN · MAISON DE PARFUM</em></span></a>
@@ -81,8 +90,8 @@
         <div class="ai-concierge-head"><span>✧</span><div><h3>المستشار الذكي لمملكة العطور</h3><p>اكتب وصفًا لعطرك المثالي، وسنبحث في بيانات الكتالوج دون اختراع أسعار أو توافر.</p></div></div>
         <label for="advisorQuestion">ما العطر الذي تبحث عنه؟</label>
         <textarea id="advisorQuestion" rows="3" maxlength="1200" placeholder="مثال: عطر رجالي خشبي هادئ للدوام، وميزانيتي 500 جنيه..."></textarea>
-        <div class="ai-concierge-actions"><button class="btn btn-gold" id="advisorAskAI">اسأل المستشار الذكي</button><button class="btn btn-outline" id="advisorVoice" type="button">🎙️ تحدث بدل الكتابة</button></div>
-        <p id="advisorAIStatus" class="ai-status" role="status" aria-live="polite">المستشار المحلي متاح؛ الرد الذكي يحتاج إعداد خدمة آمنة من لوحة الإدارة.</p>
+        <div class="ai-concierge-actions"><button class="btn btn-gold" id="advisorAskAI">اسأل المستشار الذكي</button></div>
+        <p id="advisorAIStatus" class="ai-status" role="status" aria-live="polite">اكتب طلبك وسيقارن المستشار تفضيلاتك ببيانات الكتالوج.</p>
         <div id="advisorAIResult" class="ai-result" hidden></div>
       </div>
       <div class="section-back"><a href="#siteIndex">↑ العودة إلى فهرس المملكة</a></div></section>
@@ -126,8 +135,8 @@
   <div class="drawer-backdrop" id="cartBackdrop" hidden><aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2 id="cartTitle">سلة التسوق</h2></div><button class="modal-close" id="closeCart" type="button" aria-label="إغلاق السلة">×</button></div><div id="cartItems"></div><div class="cart-total"><span>الإجمالي التقديري</span><b id="cartTotal">0 ج.م</b></div><p class="muted small">السعر النهائي والتوفر يؤكدهما المتجر قبل إتمام الطلب.</p><label>الاسم<input id="customerName" autocomplete="name" placeholder="اسم العميل"></label><label>رقم الهاتف<input id="customerPhone" autocomplete="tel" inputmode="tel" placeholder="رقم للتواصل"></label><label>العنوان / المنطقة<input id="customerAddress" autocomplete="street-address" placeholder="المنطقة والعنوان (اختياري)"></label><button class="btn btn-gold full-width" id="checkoutWhatsApp">متابعة الطلب عبر واتساب</button><button class="text-btn full-width" id="continueShopping">العودة للتسوق</button></aside></div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="ai-service.js?v=ai-concierge-20261228" defer></script>
-  <script src="app.js?v=ai-concierge-20261228" defer></script>
+  <script src="ai-service.js?v=royal-entry-20261228" defer></script>
+  <script src="app.js?v=royal-entry-20261228" defer></script>
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=store-controls-20261105').catch(()=>{}));}</script>
 </body>
 </html>
