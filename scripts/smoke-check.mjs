@@ -14,8 +14,8 @@ const requiredSections=['home','siteIndex','oils','catalog','blend','oud','gifts
 check(requiredSections.every(id=>new RegExp(`id=["']${id}["']`).test(html)),'all primary store sections and index exist');
 check(html.includes('فهرس')&&html.includes('index-grid')&&html.includes('الزيوت العطرية'),'visible index directory and oils-first entry');
 check(['oilOrderType','oilOrderSize','oilOrderPrice','addOilOrder'].every(id=>html.includes(`id="${id}"`))&&js.includes('OIL_SPRAY_PRICE')&&js.includes('function addOilOrder()'),'oil size picker and both documented pricing tables are interactive');
-const localStyles=[...html.matchAll(/<link[^>]+href="([^"]+\.css(?:\?[^"]*)?)"/g)].map(m=>m[1]).filter(v=>!/^https?:\/\//i.test(v));check(localStyles.length===1&&localStyles[0]==='style.css?v=royal-visual-20261228','single canonical local stylesheet');
-check((html.match(/<script[^>]+src=/g)||[]).length===2&&html.includes('src="app.js?v=royal-entry-20261228"')&&html.includes('src="ai-service.js?v=royal-entry-20261228"'),'single canonical storefront script');
+const localStyles=[...html.matchAll(/<link[^>]+href="([^"]+\.css(?:\?[^"]*)?)"/g)].map(m=>m[1]).filter(v=>!/^https?:\/\//i.test(v));check(localStyles.length===1&&localStyles[0]==='style.css?v=royal-isolated-20261228','single canonical local stylesheet');
+check((html.match(/<script[^>]+src=/g)||[]).length===2&&html.includes('src="app.js?v=royal-pages-20261228"')&&html.includes('src="ai-service.js?v=royal-entry-20261228"'),'single canonical storefront script');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);check(new Set(ids).size===ids.length,'no duplicate static HTML ids');
 const anchors=[...html.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);const idSet=new Set(ids);check(anchors.every(id=>idSet.has(id)),'all in-page links point to real sections');
 const localRefs=[...html.matchAll(/(?:src|href)="([^"#][^"]*)"/g)].map(m=>m[1].split('?')[0]).filter(v=>!/^https?:\/\//i.test(v)&&!v.startsWith('mailto:')&&!v.startsWith('tel:')&&!v.startsWith('javascript:'));
@@ -41,7 +41,13 @@ check(js.includes('function initKingdomNavigation()')&&js.includes("const sectio
 check(!html.includes('<audio')&&!html.includes('<video')&&!html.includes('advisorVoice')&&!js.includes('SpeechRecognition')&&js.includes('function bindAmbientMusic()')&&js.includes('AudioContext')&&js.includes('ambientMusic.stop()'),'music is opt-in, low-volume Web Audio and has no autoplay, audio files, or microphone access');
 
 check(['category-advisor.svg','category-search.svg','category-contact.svg','category-admin.svg'].every(file=>html.includes(file)&&exists('assets/images/'+file)),'all directory sections have dedicated artwork');
-const products=JSON.parse(read('data/products.json'));const rows=Array.isArray(products)?products:products.products;
+
+check(js.includes("function initKingdomNavigation()")&&js.includes("data-kingdom-action")&&js.includes("section-toolbar"),'each route receives its own working page navigation');
+check(css.includes('body.kingdom-routed .site-header')&&css.includes('body.kingdom-routed .site-footer')&&css.includes('body.kingdom-routed main>section.is-active'),'isolated pages hide all unrelated site sections and shared chrome');
+check(js.includes("section.setAttribute('aria-hidden',String(!active))")&&js.includes("history.replaceState"),'section routing handles invalid destinations and accessibility state');
+check(js.includes("boot('buttons',bind)")&&js.includes("boot('catalog',()=>{loadData();})"),'startup isolates failures so one module cannot disable all page controls');
+check(html.includes('app.js?v=royal-pages-20261228')&&sw.includes('./app.js?v=royal-pages-20261228'),'new JavaScript release is loaded by the page and PWA cache');
+\nconst products=JSON.parse(read('data/products.json'));const rows=Array.isArray(products)?products:products.products;
 check(Array.isArray(rows)&&rows.length>0,'canonical product data loads');
 const enrichedNames=new Map(rows.filter(p=>p.productType==='ready'&&p.sourceUrl).map(p=>[p.nameAr,p]));
 check(enrichedNames.get('كريد أفنتوس')?.topNotes?.includes('Calabrian Bergamot')&&enrichedNames.get('ليبرا')?.heartNotes?.includes('Orange Flower Absolute'),'Creed Aventus and YSL Libre use exact official note pyramids');
