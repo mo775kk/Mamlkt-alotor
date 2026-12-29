@@ -95,11 +95,11 @@
 
     <section class="section alt-section" id="advisor"><div class="section-head"><p class="eyebrow">SCENT CONCIERGE</p><h2>مستشار <span>العطور</span></h2><p>اختر ما تفضله لنساعدك في صياغة طلب مناسب؛ التوصية لا تفترض أن المنتج متوفر قبل تأكيد المتجر.</p></div><div class="advisor-card"><label>تحب أي نوع؟<select id="advisorFamily"><option value="all">مفتوح لكل الروائح</option><option value="خشبي">خشبي</option><option value="زهري">زهري</option><option value="منعش">منعش</option><option value="شرقي">شرقي</option><option value="حلو">حلو</option><option value="مسك">مسك</option></select></label><label>الفئة<select id="advisorGender"><option>للجنسين</option><option>رجالي</option><option>حريمي</option></select></label><label>القوة<select id="advisorStrength"><option>أي قوة</option><option>قوية</option><option>هادئة</option></select></label><button class="btn btn-outline" id="advisorSend">إرسال تفضيلاتي للمتجر عبر واتساب</button></div>
       <div class="ai-concierge">
-        <div class="ai-concierge-head"><span>✧</span><div><h3>المستشار الذكي لمملكة العطور</h3><p>اكتب وصفًا لعطرك المثالي، وسنبحث في بيانات الكتالوج دون اختراع أسعار أو توافر.</p></div></div>
+        <div class="ai-concierge-head"><span>✧</span><div><h3>مساعد البحث المحلي لمملكة العطور</h3><p>يبحث داخل كتالوج الموقع على جهازك دون إرسال بياناتك إلى أي خدمة خارجية.</p></div></div>
         <label for="advisorQuestion">ما العطر الذي تبحث عنه؟</label>
         <textarea id="advisorQuestion" rows="3" maxlength="1200" placeholder="مثال: عطر رجالي خشبي هادئ للدوام، وميزانيتي 500 جنيه..."></textarea>
         <div class="ai-concierge-actions"><button class="btn btn-gold" id="advisorAskAI">اسأل المستشار الذكي</button></div>
-        <p id="advisorAIStatus" class="ai-status" role="status" aria-live="polite">اكتب طلبك وسيقارن المستشار تفضيلاتك ببيانات الكتالوج.</p>
+        <p id="advisorAIStatus" class="ai-status" role="status" aria-live="polite">اكتب طلبك وسيبحث محليًا داخل الكتالوج.</p>
         <div id="advisorAIResult" class="ai-result" hidden></div>
       </div>
       <div class="section-back"><a href="#siteIndex">↑ العودة إلى فهرس المملكة</a></div></section>
@@ -124,14 +124,7 @@
       <div class="admin-quality-metrics" id="adminQualityMetrics" aria-live="polite"><span>جارٍ فحص اكتمال بيانات الكتالوج…</span></div><div class="admin-summary"><span id="adminImageCount">جارٍ إحصاء الصور…</span><div class="admin-actions"><button class="btn btn-outline" id="exportProducts">تصدير المنتجات JSON</button><label class="btn btn-outline file-btn">استيراد JSON<input id="importProducts" type="file" accept="application/json,.json" hidden></label><button class="btn btn-gold" id="exportImageMap">تصدير خريطة الصور</button></div></div>
       <div id="adminProductList" class="admin-product-list"><div class="loading-card">جارٍ تحميل الكتالوج…</div></div><div class="center-actions"><button class="btn btn-outline" id="adminLoadMore" hidden>عرض المزيد</button></div><p id="adminMessage" class="small muted" aria-live="polite"></p></div>
       <div class="section-back"><a href="#siteIndex">↑ العودة إلى فهرس المملكة</a></div>
-    <div class="ai-endpoint-settings">
-        <h3>إعداد خدمة المستشار الذكي</h3>
-        <p>هذا الحقل يحفظ عنوان Cloudflare Worker على هذا الجهاز فقط. لا تضع مفتاح OpenAI هنا؛ المفتاح يبقى سرًا داخل إعدادات الخادم.</p>
-        <label for="advisorEndpoint">رابط الخدمة المنتهي بـ /api/ask</label>
-        <input id="advisorEndpoint" type="url" inputmode="url" placeholder="https://اسم-الخدمة.workers.dev/api/ask" autocomplete="url">
-        <button class="btn btn-outline" id="saveAdvisorEndpoint" type="button">حفظ رابط الخدمة على هذا الجهاز</button>
-        <small id="advisorEndpointStatus" role="status">لم يتم التحقق من نشر الخدمة بعد.</small>
-      </div>
+    
       </section>
 
     <section class="section visit-section" id="visit"><div class="section-head"><p class="eyebrow">VISIT THE KINGDOM</p><h2>تواصل مع <span>مملكة العطور</span></h2><p>نحن في الإسكندرية، شارع خالد بن الوليد. اسأل عن السعر والتوفر قبل التوجه للمتجر.</p></div><div class="contact-grid"><article class="contact-card"><span>⌖</span><h3>عنوان المتجر</h3><p>الإسكندرية · شارع خالد بن الوليد</p></article><article class="contact-card"><span>✆</span><h3>واتساب الطلبات</h3><p dir="ltr">01272776928</p><a class="btn btn-gold" href="https://wa.me/201272776928" target="_blank" rel="noopener">ابدأ محادثة</a></article><article class="contact-card"><span>◉</span><h3>قناة واتساب</h3><p>تابع الجديد والإعلانات.</p><a class="btn btn-outline" href="https://whatsapp.com/channel/0029Vb8l5QRBPzjhHbvbzn2W" target="_blank" rel="noopener">فتح القناة</a></article><article class="contact-card"><span>♧</span><h3>مجموعة واتساب</h3><p>تواصل ومتابعة الطلبات.</p><a class="btn btn-outline" href="https://chat.whatsapp.com/Hss5ldmziuw1zI1EtlWOTz" target="_blank" rel="noopener">فتح المجموعة</a></article></div><div class="map-frame"><iframe title="خريطة شارع خالد بن الوليد بالإسكندرية" loading="lazy" src="https://www.google.com/maps?q=%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%AE%D8%A7%D9%84%D8%AF%20%D8%A8%D9%86%20%D8%A7%D9%84%D9%88%D9%84%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe></div><div class="section-back"><a href="#siteIndex">↑ العودة إلى فهرس المملكة</a></div></section>
@@ -143,9 +136,6 @@
   <div class="drawer-backdrop" id="cartBackdrop" hidden><aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2 id="cartTitle">سلة التسوق</h2></div><button class="modal-close" id="closeCart" type="button" aria-label="إغلاق السلة">×</button></div><div id="cartItems"></div><div class="cart-total"><span>الإجمالي التقديري</span><b id="cartTotal">0 ج.م</b></div><p class="muted small">السعر النهائي والتوفر يؤكدهما المتجر قبل إتمام الطلب.</p><label>الاسم<input id="customerName" autocomplete="name" placeholder="اسم العميل"></label><label>رقم الهاتف<input id="customerPhone" autocomplete="tel" inputmode="tel" placeholder="رقم للتواصل"></label><label>العنوان / المنطقة<input id="customerAddress" autocomplete="street-address" placeholder="المنطقة والعنوان (اختياري)"></label><button class="btn btn-gold full-width" id="checkoutWhatsApp">متابعة الطلب عبر واتساب</button><button class="text-btn full-width" id="continueShopping">العودة للتسوق</button></aside></div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="supabase-config.js?v=cloud-activation-20261229-v1" defer></script>
-  <script src="supabase-cloud.js?v=cloud-activation-20261229-v1" defer></script>
-  <script src="ai-service.js?v=royal-entry-20261228" defer></script>
   <script src="app.js?v=royal-pages-20261228" defer></script>
   <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=isolated-pages-20261229-v14').catch(()=>{}));}</script>
 </body>
