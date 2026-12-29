@@ -82,7 +82,7 @@
   }
 
   const ambientMusic=(()=>{
-    let context=null,master=null,voices=[],timer=null,melodyTimer=null,active=false,step=0;
+    let context=null,master=null,voices=[],timer=null,melodyTimer=null,active=false,chordStep=0,melodyStep=0;
     // Original, low-volume lounge bed: warm maj7/9 chords and sparse Rhodes-like notes.
     const chords=[
       [174.61,220.00,261.63,329.63,392.00],
@@ -93,13 +93,13 @@
     const melody=[523.25,587.33,659.25,587.33,493.88,440.00,523.25,392.00,440.00,493.88,587.33,523.25,440.00,392.00,349.23,392.00];
     function chord(){
       if(!active||!context)return;
-      const notes=chords[step%chords.length];
+      const notes=chords[chordStep%chords.length];
       voices.forEach((voice,i)=>voice.osc.frequency.setTargetAtTime(notes[i],context.currentTime,2.6));
-      step++;
+      chordStep++;
     }
     function softNote(){
       if(!active||!context)return;
-      const now=context.currentTime,frequency=melody[(step*3+Math.floor(step/2))%melody.length];
+      const now=context.currentTime,frequency=melody[(melodyStep*3+Math.floor(melodyStep/2))%melody.length];
       const osc=context.createOscillator(),gain=context.createGain(),tone=context.createBiquadFilter();
       osc.type='sine';osc.frequency.setValueAtTime(frequency,now);
       tone.type='lowpass';tone.frequency.value=1450;tone.Q.value=.35;
@@ -108,7 +108,7 @@
       gain.gain.exponentialRampToValueAtTime(.0001,now+2.9);
       osc.connect(tone);tone.connect(gain);gain.connect(master);
       osc.start(now);osc.stop(now+3.05);
-      step++;
+      melodyStep++;
     }
     async function start(){
       const AudioCtor=window.AudioContext||window.webkitAudioContext;
