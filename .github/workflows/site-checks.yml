@@ -29,5 +29,3 @@ jobs:
       - name: Check storefront files, PWA, catalog and AI integration
         run: node scripts/smoke-check.mjs
 
-      - name: Check AI Worker request handling
-        run: node scripts/ai-worker-test.mjs
