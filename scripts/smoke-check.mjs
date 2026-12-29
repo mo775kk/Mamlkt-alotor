@@ -40,7 +40,7 @@ const shellEntries=shellStart>=0&&shellEnd>shellStart?[...sw.slice(shellStart+13
 const shellPaths=shellEntries.map(v=>v.split('?')[0].startsWith('./')?v.split('?')[0].slice(2):v.split('?')[0]);
 check(shellEntries.length>0&&new Set(shellEntries).size===shellEntries.length,'PWA offline shell has entries without duplicate URLs');
 check(shellPaths.every(exists),'every PWA offline shell asset exists in the repository');
-check(['./index.html','./style.css?v=royal-night-20261229-v1313','./app.js?v=royal-pages-20261229-v16','./manifest.webmanifest?v=store-controls-20261229-v13'].every(v=>shellEntries.includes(v))&&!shellEntries.some(v=>/supabase|cloudflare|ai-service/i.test(v)),'PWA offline shell contains only local storefront assets and no external account integrations');
+check(['./index.html','./style.css?v=royal-night-20261229-v13','./app.js?v=royal-pages-20261229-v16','./manifest.webmanifest?v=store-controls-20261229-v13'].every(v=>shellEntries.includes(v))&&!shellEntries.some(v=>/supabase|cloudflare|ai-service/i.test(v)),'PWA offline shell contains only local storefront assets and no external account integrations');
 
 check(js.includes('advisorAskAI')&&js.includes('state.products.map')&&js.includes('toLocaleLowerCase')&&!js.includes('MamlakaAI')&&!html.includes('advisorEndpoint')&&html.includes('id="advisorQuestion"'),'local scent advisor searches the on-device catalog without a remote AI endpoint');
 check(html.includes('id="kingdomGate"')&&html.includes('دخول المملكة')&&html.includes('id="enterKingdom"'),'royal entry gate and explicit enter action exist');
