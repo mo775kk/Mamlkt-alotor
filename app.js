@@ -82,14 +82,81 @@
   }
 
   const ambientMusic=(()=>{
-    let context=null,master=null,voices=[],timer=null,active=false,step=0;
-    const chords=[[130.81,164.81,196.00,246.94],[110.00,130.81,164.81,196.00],[87.31,110.00,130.81,174.61],[98.00,123.47,146.83,196.00]];
-    function chord(){if(!active||!context)return;const notes=chords[step%chords.length];voices.forEach((voice,i)=>voice.osc.frequency.setTargetAtTime(notes[i],context.currentTime,2.8));step++;}
-    async function start(){const AudioCtor=window.AudioContext||window.webkitAudioContext;if(!AudioCtor){toast('المتصفح لا يدعم تشغيل الموسيقى الهادئة.');return false;}try{if(!context){context=new AudioCtor();const filter=context.createBiquadFilter();filter.type='lowpass';filter.frequency.value=680;filter.Q.value=.35;master=context.createGain();master.gain.value=0;filter.connect(master);master.connect(context.destination);const initial=chords[0];voices=initial.map((frequency,i)=>{const osc=context.createOscillator(),gain=context.createGain();osc.type='sine';osc.frequency.value=frequency;gain.gain.value=[.22,.15,.11,.055][i];osc.connect(gain);gain.connect(filter);osc.start();return {osc,gain};});}await context.resume();active=true;master.gain.setTargetAtTime(.16,context.currentTime,2.2);if(timer)clearInterval(timer);timer=setInterval(chord,9500);return true;}catch(error){console.warn('Ambient music unavailable',error);toast('تعذر تشغيل الموسيقى على هذا المتصفح.');return false;}}
-    function stop(){active=false;if(timer){clearInterval(timer);timer=null;}if(context&&master){master.gain.setTargetAtTime(0,context.currentTime,.8);window.setTimeout(()=>{if(!active&&context?.state==='running')context.suspend().catch(()=>{});},2800);}}
+    let context=null,master=null,voices=[],timer=null,melodyTimer=null,active=false,chordStep=0,melodyStep=0;
+    // Original, low-volume lounge bed: warm maj7/9 chords and sparse Rhodes-like notes.
+    const chords=[
+      [174.61,220.00,261.63,329.63,392.00],
+      [146.83,174.61,220.00,261.63,329.63],
+      [130.81,164.81,196.00,246.94,293.66],
+      [155.56,196.00,233.08,293.66,349.23]
+    ];
+    const melody=[523.25,587.33,659.25,587.33,493.88,440.00,523.25,392.00,440.00,493.88,587.33,523.25,440.00,392.00,349.23,392.00];
+    function chord(){
+      if(!active||!context)return;
+      const notes=chords[chordStep%chords.length];
+      voices.forEach((voice,i)=>voice.osc.frequency.setTargetAtTime(notes[i],context.currentTime,2.6));
+      chordStep++;
+    }
+    function softNote(){
+      if(!active||!context)return;
+      const now=context.currentTime,frequency=melody[(melodyStep*3+Math.floor(melodyStep/2))%melody.length];
+      const osc=context.createOscillator(),gain=context.createGain(),tone=context.createBiquadFilter();
+      osc.type='sine';osc.frequency.setValueAtTime(frequency,now);
+      tone.type='lowpass';tone.frequency.value=1450;tone.Q.value=.35;
+      gain.gain.setValueAtTime(.0001,now);
+      gain.gain.exponentialRampToValueAtTime(.012,now+.32);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+2.9);
+      osc.connect(tone);tone.connect(gain);gain.connect(master);
+      osc.start(now);osc.stop(now+3.05);
+      melodyStep++;
+    }
+    async function start(){
+      const AudioCtor=window.AudioContext||window.webkitAudioContext;
+      if(!AudioCtor){toast('المتصفح لا يدعم تشغيل الصوت.');return false;}
+      try{
+        if(!context){
+          context=new AudioCtor();
+          const filter=context.createBiquadFilter();
+          filter.type='lowpass';filter.frequency.value=1250;filter.Q.value=.25;
+          master=context.createGain();master.gain.value=0;
+          filter.connect(master);master.connect(context.destination);
+          voices=chords[0].map((frequency,i)=>{
+            const osc=context.createOscillator(),gain=context.createGain();
+            osc.type='sine';osc.frequency.value=frequency;
+            gain.gain.value=[.012,.010,.009,.007,.004][i];
+            osc.connect(gain);gain.connect(filter);osc.start();
+            return {osc,gain};
+          });
+        }
+        await context.resume();active=true;
+        master.gain.cancelScheduledValues(context.currentTime);
+        master.gain.setTargetAtTime(.52,context.currentTime,3.8);
+        chord();softNote();
+        if(timer)clearInterval(timer);
+        if(melodyTimer)clearInterval(melodyTimer);
+        timer=setInterval(chord,10500);
+        melodyTimer=setInterval(softNote,3900);
+        return true;
+      }catch(error){console.warn('Lounge music unavailable',error);toast('تعذر تشغيل الموسيقى على هذا المتصفح.');return false;}
+    }
+    function stop(){
+      active=false;
+      if(timer){clearInterval(timer);timer=null;}
+      if(melodyTimer){clearInterval(melodyTimer);melodyTimer=null;}
+      if(context&&master){
+        master.gain.setTargetAtTime(0,context.currentTime,1.8);
+        window.setTimeout(()=>{if(!active&&context?.state==='running')context.suspend().catch(()=>{});},6500);
+      }
+    }
     return {start,stop,get active(){return active;}};
   })();
-  function bindAmbientMusic(){const button=$('#ambientMusicToggle');if(!button)return;const paint=()=>{button.textContent=ambientMusic.active?'♫ إيقاف الموسيقى':'♫ تشغيل موسيقى هادئة';button.setAttribute('aria-pressed',String(ambientMusic.active));button.classList.toggle('is-playing',ambientMusic.active);};button.addEventListener('click',async()=>{if(ambientMusic.active)ambientMusic.stop();else await ambientMusic.start();paint();});document.addEventListener('visibilitychange',()=>{if(document.hidden&&ambientMusic.active){ambientMusic.stop();paint();}});paint();}
+  function bindAmbientMusic(){
+    const button=$('#ambientMusicToggle');if(!button)return;
+    const paint=()=>{button.textContent=ambientMusic.active?'♫ إيقاف موسيقى اللاونج':'♫ موسيقى لاونج هادئة';button.setAttribute('aria-pressed',String(ambientMusic.active));button.classList.toggle('is-playing',ambientMusic.active);};
+    button.addEventListener('click',async()=>{if(ambientMusic.active)ambientMusic.stop();else await ambientMusic.start();paint();});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&ambientMusic.active){ambientMusic.stop();paint();}});
+    paint();
+  }
 
   function initKingdomNavigation(){
     const gate=$('#kingdomGate'),enter=$('#enterKingdom');
