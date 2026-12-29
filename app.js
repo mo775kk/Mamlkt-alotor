@@ -38,6 +38,20 @@
   function openCart(){const b=$('#cartBackdrop');if(b){b.hidden=false;document.body.classList.add('locked');renderCart();}}
   function closeCart(){const b=$('#cartBackdrop');if(b)b.hidden=true;document.body.classList.remove('locked');}
   function renderCart(){const el=$('#cartItems');if(!el)return;if(!state.cart.length){el.innerHTML='<div class="loading-card">السلة فارغة حاليًا. اختر منتجًا معتمدًا لإضافته.</div>';}else{el.innerHTML=state.cart.map(x=>`<div class="cart-line"><div><b>${esc(x.name)}</b><small>${esc(x.size)} · ${x.inquiry||!Number.isFinite(Number(x.price))?'السعر بعد التأكيد':money(x.price)+' للقطعة'}</small><small>الإجمالي: ${x.inquiry||!Number.isFinite(Number(x.price))?'يحدد بعد التأكيد':money(x.price*x.qty)}</small></div><div class="quantity-controls"><button data-qty="-1" data-key="${esc(x.key)}" aria-label="تقليل الكمية">−</button><span>${x.qty}</span><button data-qty="1" data-key="${esc(x.key)}" aria-label="زيادة الكمية">+</button><button data-remove="${esc(x.key)}" aria-label="حذف المنتج">×</button></div></div>`).join('');}const hasUnknown=state.cart.some(x=>x.inquiry||!Number.isFinite(Number(x.price)));const total=state.cart.reduce((sum,x)=>sum+(Number.isFinite(Number(x.price))?Number(x.price)*Number(x.qty):0),0);if($('#cartTotal'))$('#cartTotal').textContent=hasUnknown?'يحدد بعد تأكيد المنتجات':money(total);}
+  function updateVisitCount(){
+    const key='mamlaka_visit_count_v1',sessionKey='mamlaka_visit_session_v1';
+    let count=0;
+    try{
+      count=Math.max(0,Number(localStorage.getItem(key))||0);
+      if(sessionStorage.getItem(sessionKey)!=='1'){
+        count+=1;
+        localStorage.setItem(key,String(count));
+        sessionStorage.setItem(sessionKey,'1');
+      }
+    }catch(error){console.warn('[Mamlaka visit counter]',error);}
+    const output=$('#visitCount');
+    if(output)output.textContent=count.toLocaleString('ar-EG');
+  }
   function updateCartCount(){const n=state.cart.reduce((sum,x)=>sum+Number(x.qty||1),0);if($('#cartCount'))$('#cartCount').textContent=String(n);if($('#sectionCartCount'))$('#sectionCartCount').textContent=String(n);}
   function updateWishCount(){if($('#wishCount'))$('#wishCount').textContent=String(state.wish.length);const count=$('#sectionWishCount');if(count)count.textContent=String(state.wish.length);}
   function toggleWish(id){const i=state.wish.indexOf(id);if(i>=0)state.wish.splice(i,1);else state.wish.push(id);saveWish();renderOilCards();renderProductCards();toast(i>=0?'أزيل من المفضلة':'أضيف إلى المفضلة');}
@@ -211,6 +225,7 @@
     const boot=(name,task)=>{try{task();}catch(error){console.error('Mamlaka startup error:',name,error);toast('تعذر تشغيل جزء من الموقع: '+name+'؛ يمكنك متابعة استخدام بقية الأقسام.');}};
     boot('navigation',initKingdomNavigation);
     boot('music',bindAmbientMusic);
+    boot('visit counter',updateVisitCount);
     boot('cart',()=>{state.cart=getCart();});
     boot('wishlist',()=>{state.wish=getWish();});
     boot('settings',bindSettings);
