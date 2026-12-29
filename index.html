@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=royal-night-20261229-v12">
+  <link rel="stylesheet" href="style.css?v=royal-night-20261229-v13">
 </head>
 <body>
   <section class="kingdom-gate" id="kingdomGate" aria-label="بوابة دخول مملكة العطور">
@@ -30,7 +30,7 @@
     <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
       <a href="#home">الرئيسية</a><a href="#siteIndex">فهرس المملكة</a><a href="#oils">الزيوت</a><a href="#catalog">العطور</a><a href="#blend">تركيب عطرك</a><a href="#oud">العود والبخور</a><a href="#gifts">الهدايا</a><a href="#admin">الإدارة</a><a href="#visit">تواصل معنا</a>
     </nav>
-    <div class="header-actions"><button class="icon-btn" id="openSearch" aria-label="بحث">⌕</button><button class="icon-btn" id="openWishlist" aria-label="المفضلة">♡ <span id="wishCount">0</span></button><button class="cart-btn" id="openCart">السلة <span id="cartCount">0</span></button></div>
+    <div class="header-actions"><button class="icon-btn" id="openSearch" aria-label="بحث">⌕</button><button class="icon-btn" id="openWishlist" aria-label="المفضلة">♡ <span id="wishCount">0</span></button><span class="visit-counter" title="عدد زيارات هذا المتصفح">زيارات <b id="visitCount">0</b></span><button class="cart-btn" id="openCart">السلة <span id="cartCount">0</span></button></div>
   </header>
 
   <main>
@@ -67,7 +67,7 @@
 
     <section class="section product-section" id="oils">
       <div class="section-head"><p class="eyebrow">OILS & ESSENCES</p><h2>كتالوج <span>الزيوت العطرية</span></h2><p>اختر الاسم أولًا ثم راجع السعر والحجم في التفاصيل. كتالوج المورد مرجعي؛ التوفر وتركيبة الزيت يحتاجان تأكيد المتجر.</p></div>
-      <div class="price-rules"><b>أسعار أحجام الزيت للتركيب</b><span>3 مل: 50 ج.م</span><span>5 مل: 75 ج.م</span><span>10 مل: 100 ج.م</span><span>الجرام الفرنسي: 10 ج.م</span><span>الشرقي: 15–20 ج.م حسب الفئة</span></div>
+      <div class="price-rules"><b>اختَر نوع الزيت والحجم لمعرفة السعر</b><span>تظهر قيمة الطلب بعد تحديد الحجم ونوع التجهيز.</span><span>لا نعرض سعر الجرام على بطاقات المنتجات؛ السعر النهائي يُراجع قبل التأكيد.</span></div>
       <div class="oil-order-card"><div class="oil-order-head"><div><h3>اطلب زيت تركيب بالحجم</h3><p>اختر نوع الزيت والحجم؛ السعر يتغير تلقائيًا حسب جدول المتجر.</p></div><span class="oil-order-crown">♛</span></div><div class="oil-order-fields"><label>نوع الطلب<select id="oilOrderType"><option value="concentrated">زيت مركز للتركيب</option><option value="spray">زيت فقط ورش</option></select></label><label>اسم العطر أو الرائحة<input id="oilOrderName" placeholder="اسم الرائحة المطلوبة (اختياري)"></label><label>الحجم<select id="oilOrderSize"><option value="3">3 مل</option><option value="5">5 مل</option><option value="10">10 مل</option><option value="22">22 مل</option><option value="30">30 مل</option><option value="50">50 مل</option><option value="100">100 مل</option></select></label><label>الكمية<input id="oilOrderQty" type="number" min="1" max="20" value="1"></label></div><div class="oil-order-summary"><div><small>السعر المسجل للحجم الواحد</small><b id="oilOrderPrice">50 ج.م</b></div><button class="btn btn-gold" id="addOilOrder">إضافة طلب الزيت للسلة</button></div></div>
       <div class="catalog-tools"><label class="search-field"><span>⌕</span><input id="oilSearch" type="search" placeholder="ابحث باسم الزيت أو العطر الأصلي…" autocomplete="off"></label><select id="oilCategory" aria-label="تصنيف الزيوت"><option value="all">كل التصنيفات</option><option value="MEN">رجالي</option><option value="WOMEN">حريمي</option><option value="ORIENTAL">شرقي</option></select></div>
       <div class="catalog-meta"><span id="oilResultsLabel">جارٍ تحميل كتالوج الزيوت…</span><span class="muted">المنتج المرجعي لا يعني تأكيد المخزون</span></div>
@@ -136,7 +136,7 @@
   <div class="drawer-backdrop" id="cartBackdrop" hidden><aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2 id="cartTitle">سلة التسوق</h2></div><button class="modal-close" id="closeCart" type="button" aria-label="إغلاق السلة">×</button></div><div id="cartItems"></div><div class="cart-total"><span>الإجمالي التقديري</span><b id="cartTotal">0 ج.م</b></div><p class="muted small">السعر النهائي والتوفر يؤكدهما المتجر قبل إتمام الطلب.</p><label>الاسم<input id="customerName" autocomplete="name" placeholder="اسم العميل"></label><label>رقم الهاتف<input id="customerPhone" autocomplete="tel" inputmode="tel" placeholder="رقم للتواصل"></label><label>العنوان / المنطقة<input id="customerAddress" autocomplete="street-address" placeholder="المنطقة والعنوان (اختياري)"></label><button class="btn btn-gold full-width" id="checkoutWhatsApp">متابعة الطلب عبر واتساب</button><button class="text-btn full-width" id="continueShopping">العودة للتسوق</button></aside></div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="app.js?v=royal-pages-20261228" defer></script>
-  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=standalone-20261229-v15').catch(()=>{}));}</script>
+  <script src="app.js?v=royal-pages-20261229-v16" defer></script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=standalone-20261229-v16').catch(()=>{}));}</script>
 </body>
 </html>
