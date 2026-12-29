@@ -224,7 +224,8 @@
   function init(){
     const boot=(name,task)=>{try{task();}catch(error){console.error('Mamlaka startup error:',name,error);toast('تعذر تشغيل جزء من الموقع: '+name+'؛ يمكنك متابعة استخدام بقية الأقسام.');}};
     boot('navigation',initKingdomNavigation);
-    boot('music',bindAmbientMusic);\n    boot('visit counter',updateVisitCount);
+    boot('music',bindAmbientMusic);
+    boot('visit counter',updateVisitCount);
     boot('cart',()=>{state.cart=getCart();});
     boot('wishlist',()=>{state.wish=getWish();});
     boot('settings',bindSettings);
