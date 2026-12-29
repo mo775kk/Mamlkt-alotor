@@ -647,3 +647,64 @@ input,select,textarea{background:#0c0e14!important;color:#f3eddf!important;borde
 .visit-counter{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:7px 9px;border:1px solid var(--royal-line,rgba(212,175,55,.28));border-radius:999px;color:var(--royal-gold-bright,#f1d77a);font-size:.76rem;line-height:1}
 .visit-counter b{font-variant-numeric:tabular-nums;font-size:.82rem}
 @media(max-width:520px){.header-actions{gap:5px}.visit-counter{padding:6px 7px;font-size:.68rem}.visit-counter b{font-size:.72rem}}
+
+
+/* Warm luxury light theme: higher legibility, softer contrast and no muddy dark overlays. */
+:root{
+ --bg:#f7f2e8!important;--panel:#fffdf8!important;--panel2:#eee5d4!important;
+ --gold:#9a6b19!important;--gold2:#70470c!important;--text:#29251f!important;
+ --muted:#5d564b!important;--line:rgba(133,96,34,.28)!important;
+ --shadow:0 12px 34px rgba(72,54,29,.10)!important;
+ --royal-bg:#f7f2e8!important;--royal-panel:#fffdf8!important;
+ --royal-gold:#986b25!important;--royal-gold-bright:#765016!important;
+ --royal-line:rgba(133,96,34,.28)!important;--royal-text:#29251f!important;
+ --royal-muted:#5d564b!important;color-scheme:light;
+}
+html,body{background:#f7f2e8!important;color:#29251f!important}
+body{background:linear-gradient(180deg,#fbf8f1 0%,#f5efe3 58%,#eee5d4 100%)!important;color:#29251f!important;line-height:1.8!important}
+body:before,body:after{opacity:.12!important}
+.topline{background:#eee4d1!important;color:#765016!important;border-color:#d8c49e!important}
+.site-header{background:rgba(255,253,248,.97)!important;border-color:#d8c49e!important;box-shadow:0 5px 20px rgba(72,54,29,.08)!important}
+.brand b,.brand-mark,.main-nav a,.icon-btn,.ambient-music-toggle{color:#765016!important}
+.brand small,.brand em,.main-nav a{color:#51483a!important}
+.brand-mark,.icon-btn,.menu-toggle{border-color:#cbb486!important}
+.cart-btn,.btn-gold{background:linear-gradient(135deg,#c59a4a,#a87928)!important;color:#fffdf7!important;border-color:#a87928!important}
+.hero{background:#e9dfca!important}
+.hero-image{background-image:linear-gradient(90deg,rgba(247,242,232,.08),rgba(247,242,232,.22) 35%,rgba(247,242,232,.78) 72%,rgba(247,242,232,.92)),url('assets/images/pyramid-palace.svg')!important;filter:saturate(.9) brightness(1.12) contrast(.94)!important}
+.hero-content{color:#29251f!important}
+.hero h1,.hero h1 span,.hero-sub,.hero-desc{color:#30271d!important;text-shadow:none!important}
+.hero-desc{font-weight:500!important}
+.eyebrow,.hero-crown,.hero-divider{color:#805719!important}
+.trust-strip,.alt-section{background:#eee5d4!important;color:#30271d!important;border-color:#d8c49e!important}
+.trust-strip div{border-color:#d8c49e!important}
+.trust-strip b{color:#765016!important}
+.section{color:#29251f!important}
+.section-head h2,.section-head h2 span{color:#30271d!important;text-shadow:none!important}
+.section-head>p:last-child,.notice-box p,.product-card p,.product-card small,.muted{color:#5d564b!important}
+.section-head:after{background:linear-gradient(90deg,transparent,#b38a42,transparent)!important;box-shadow:none!important}
+.index-card,.oil-order-card{background:linear-gradient(145deg,#fffdf8,#eee4d1)!important;border-color:#d1bd96!important;box-shadow:0 8px 24px rgba(72,54,29,.08)!important}
+.index-card b,.index-card i,.index-symbol,.oil-order-head h3,.oil-order-fields label,.oil-order-summary b,.price-rules b{color:#765016!important}
+.index-card small,.oil-order-head p,.oil-order-summary small{color:#5d564b!important}
+.price-rules,.notice-box,.catalog-tools,.catalog-meta,.admin-panel,.contact-card,.request-card,.builder-card,.advisor-card,.gift-layout,.control-center{background:#fffdf8!important;border-color:#d8c49e!important;box-shadow:0 8px 24px rgba(72,54,29,.07)!important;color:#30271d!important}
+.price-rules span{background:#f1e9da!important;color:#433a2d!important}
+.product-card,.product-info,.product-visual,.product-image,.product-media{background:#fffdf8!important;color:#29251f!important;border-color:#d8c49e!important;box-shadow:0 8px 24px rgba(72,54,29,.08)!important}
+.product-info h3{color:#30271d!important;text-shadow:none!important}
+.product-info p,.product-info small{color:#5d564b!important}
+.product-visual img,.product-image img,.product-media img{filter:none!important}
+input,select,textarea,.search-field,.oil-order-fields input,.oil-order-fields select{background:#fffefa!important;color:#29251f!important;border-color:#cbb486!important}
+input::placeholder,textarea::placeholder{color:#71685b!important;opacity:1!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9a6b19!important;outline-offset:3px}
+.ambient-music-toggle{background:#fffdf8!important;color:#765016!important;border:1px solid #cbb486!important;box-shadow:0 5px 18px rgba(72,54,29,.09)!important}
+.ambient-music-toggle.is-playing{background:#f2e6ce!important}
+.kingdom-gate{background:radial-gradient(ellipse at 50% 34%,rgba(197,154,74,.16),transparent 44%),linear-gradient(180deg,#fffdf8,#f0e6d3)!important;color:#30271d!important}
+.kingdom-gate:before{opacity:.3!important}
+.kingdom-gate h1,.kingdom-gate h1 span,.kingdom-gate p,.kingdom-gate .gate-foot{color:#30271d!important;text-shadow:none!important}
+.kingdom-gate h1 span{color:#8a611d!important}
+.gate-enter,.kingdom-gate button{box-shadow:0 8px 24px rgba(72,54,29,.12)!important}
+.section-toolbar,.section-back{background:#fffdf8!important;border-color:#d8c49e!important;color:#30271d!important}
+.section-tool-link,.section-tool-button{color:#765016!important}
+.site-footer,footer{background:#eee5d4!important;color:#51483a!important;border-color:#d8c49e!important}
+.site-footer a,footer a{color:#765016!important}
+.visit-counter{color:#765016!important;border-color:#cbb486!important}
+@media(max-width:900px){.main-nav{background:#fffdf8!important;border-color:#d8c49e!important}.site-header{background:rgba(255,253,248,.98)!important}}
+@media(max-width:520px){.hero{min-height:470px!important}.hero-content{padding:44px 6vw!important}.hero h1{font-size:clamp(2rem,9vw,3rem)!important}.hero-desc{font-size:1rem!important}.section-head h2{font-size:clamp(1.75rem,7vw,2.35rem)!important}}
