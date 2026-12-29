@@ -203,9 +203,18 @@
       updateCartCount();
       updateWishCount();
     };
-    if(enter)enter.addEventListener('click',()=>{
+    if(enter)enter.addEventListener('click',event=>{
+      event.preventDefault();
+      if(gate?.classList.contains('is-entering'))return;
       try{sessionStorage.setItem('mamlaka_entered_v1','1')}catch{}
-      if(gate)gate.hidden=true;
+      if(gate)gate.classList.add('is-entering');
+      const finishEntry=()=>{
+        if(gate)gate.hidden=true;
+        if(location.hash==='#siteIndex')route();
+        else location.hash='siteIndex';
+      };
+      if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)finishEntry();
+      else window.setTimeout(finishEntry,1100);
     });
     let entered=false;
     try{entered=sessionStorage.getItem('mamlaka_entered_v1')==='1'}catch{}

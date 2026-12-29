@@ -16,13 +16,14 @@ check(html.includes('فهرس')&&html.includes('index-grid')&&html.includes('ا�
 check(html.includes('id="visitCount"')&&js.includes('function updateVisitCount()')&&js.includes('mamlaka_visit_count_v1'),'local visit counter appears beside cart and increments once per browser session');
 check(!/الجرام الفرنسي:|الشرقي: 15–20 ج\.م/.test(html),'per-gram oil pricing is not exposed in the public catalog section');
 check(['oilOrderType','oilOrderSize','oilOrderPrice','addOilOrder'].every(id=>html.includes(`id="${id}"`))&&js.includes('OIL_SPRAY_PRICE')&&js.includes('function addOilOrder()'),'oil size picker and both documented pricing tables are interactive');
-const localStyles=[...html.matchAll(/<link[^>]+href="([^"]+\.css(?:\?[^"]*)?)"/g)].map(m=>m[1]).filter(v=>!/^https?:\/\//i.test(v));check(localStyles.length===1&&localStyles[0].startsWith('style.css?v=warm-lounge-20261229-v14'),'single canonical local stylesheet');
-check((html.match(/<script[^>]+src=/g)||[]).length===1&&html.includes('src="app.js?v=warm-lounge-20261229-v17"')&&!/supabase|cloudflare|ai-service/i.test(html),'storefront runs from one local application script with no external account integrations');
+const localStyles=[...html.matchAll(/<link[^>]+href="([^"]+\.css(?:\?[^"]*)?)"/g)].map(m=>m[1]).filter(v=>!/^https?:\/\//i.test(v));check(localStyles.length===1&&localStyles[0].startsWith('style.css?v=pyramid-entry-20261229-v15'),'single canonical local stylesheet');
+check((html.match(/<script[^>]+src=/g)||[]).length===1&&html.includes('src="app.js?v=pyramid-entry-20261229-v18"')&&!/supabase|cloudflare|ai-service/i.test(html),'storefront runs from one local application script with no external account integrations');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);check(new Set(ids).size===ids.length,'no duplicate static HTML ids');
 const anchors=[...html.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);const idSet=new Set(ids);check(anchors.every(id=>idSet.has(id)),'all in-page links point to real sections');
 const localRefs=[...html.matchAll(/(?:src|href)="([^"#][^"]*)"/g)].map(m=>m[1].split('?')[0]).filter(v=>!/^https?:\/\//i.test(v)&&!v.startsWith('mailto:')&&!v.startsWith('tel:')&&!v.startsWith('javascript:'));
 check(localRefs.every(v=>exists(v)),'all local HTML assets exist');
-check(css.includes('assets/images/pyramid-palace.svg')&&exists('assets/images/pyramid-palace.svg'),'royal hero image exists');
+check(css.includes('assets/images/pyramid-palace.svg')&&exists('assets/images/pyramid-palace.svg'),'royal pyramid scene asset exists');
+check(html.includes('gate-pyramid-scene')&&html.includes('ادخل إلى قلب الهرم')&&js.includes('gate.classList.add(\'is-entering\')')&&js.includes('window.setTimeout(finishEntry,1100)')&&css.includes('.kingdom-gate.is-entering::before'),'entry gate animates a camera push through the pyramid portal');
 check(css.includes('Warm luxury light theme')&&css.includes('--bg:#f7f2e8!important')&&css.includes('color:#5d564b!important'),'warm high-contrast light theme overrides legacy dark layers');
 check(js.includes('Original, low-volume lounge bed')&&js.includes('موسيقى لاونج هادئة')&&!js.includes('filter.frequency.value=680'),'soft original lounge music replaces ominous drone audio');
 check(css.includes('@media(max-width:520px)')&&css.includes('grid-template-columns:repeat(2,minmax(0,1fr))'),'mobile layout and two-column product cards');
@@ -44,10 +45,10 @@ const shellEntries=shellStart>=0&&shellEnd>shellStart?[...sw.slice(shellStart+13
 const shellPaths=shellEntries.map(v=>v.split('?')[0].startsWith('./')?v.split('?')[0].slice(2):v.split('?')[0]);
 check(shellEntries.length>0&&new Set(shellEntries).size===shellEntries.length,'PWA offline shell has entries without duplicate URLs');
 check(shellPaths.every(exists),'every PWA offline shell asset exists in the repository');
-check(['./index.html','./style.css?v=warm-lounge-20261229-v14','./app.js?v=warm-lounge-20261229-v17','./manifest.webmanifest?v=store-controls-20261229-v13'].every(v=>shellEntries.includes(v))&&!shellEntries.some(v=>/supabase|cloudflare|ai-service/i.test(v)),'PWA offline shell contains only local storefront assets and no external account integrations');
+check(['./index.html','./style.css?v=pyramid-entry-20261229-v15','./app.js?v=pyramid-entry-20261229-v18','./manifest.webmanifest?v=store-controls-20261229-v13'].every(v=>shellEntries.includes(v))&&!shellEntries.some(v=>/supabase|cloudflare|ai-service/i.test(v)),'PWA offline shell contains only local storefront assets and no external account integrations');
 
 check(js.includes('advisorAskAI')&&js.includes('state.products.map')&&js.includes('toLocaleLowerCase')&&!js.includes('MamlakaAI')&&!html.includes('advisorEndpoint')&&html.includes('id="advisorQuestion"'),'local scent advisor searches the on-device catalog without a remote AI endpoint');
-check(html.includes('id="kingdomGate"')&&html.includes('دخول المملكة')&&html.includes('id="enterKingdom"'),'royal entry gate and explicit enter action exist');
+check(html.includes('id="kingdomGate"')&&html.includes('ادخل إلى قلب الهرم')&&html.includes('id="enterKingdom"'),'royal entry gate and explicit enter action exist');
 check(js.includes('function initKingdomNavigation()')&&js.includes("$('main > section')")&&js.includes("document.body.classList.add('kingdom-routed')")&&css.includes('.kingdom-routed main>section.is-active'),'main sections navigate one at a time');
 check(!html.includes('<audio')&&!html.includes('<video')&&!html.includes('advisorVoice')&&!js.includes('SpeechRecognition')&&js.includes('function bindAmbientMusic()')&&js.includes('AudioContext')&&js.includes('ambientMusic.stop()'),'music is opt-in, low-volume Web Audio and has no autoplay, audio files, or microphone access');
 
@@ -57,7 +58,7 @@ check(js.includes("function initKingdomNavigation()")&&js.includes("data-kingdom
 check(css.includes('body.kingdom-routed .site-header')&&css.includes('body.kingdom-routed .site-footer')&&css.includes('body.kingdom-routed main>section.is-active'),'isolated pages hide all unrelated site sections and shared chrome');
 check(js.includes("section.setAttribute('aria-hidden',String(!active))")&&js.includes("history.replaceState"),'section routing handles invalid destinations and accessibility state');
 check(js.includes("boot('buttons',bind)")&&js.includes("boot('catalog',()=>{loadData();})"),'startup isolates failures so one module cannot disable all page controls');
-check(html.includes('app.js?v=warm-lounge-20261229-v17')&&sw.includes('./app.js?v=warm-lounge-20261229-v17'),'new JavaScript release is loaded by the page and PWA cache');
+check(html.includes('app.js?v=pyramid-entry-20261229-v18')&&sw.includes('./app.js?v=pyramid-entry-20261229-v18'),'new JavaScript release is loaded by the page and PWA cache');
 
 const products=JSON.parse(read('data/products.json'));const rows=Array.isArray(products)?products:products.products;
 check(Array.isArray(rows)&&rows.length>0,'canonical product data loads');
