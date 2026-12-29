@@ -7,7 +7,7 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const exists=p=>fs.existsSync(path.join(root,p));
 let passed=0,failed=0;
 function check(ok,label){if(ok){passed++;console.log('PASS '+label)}else{failed++;console.error('FAIL '+label)}}
-const html=read('index.html'),css=read('style.css'),js=read('app.js'),sw=read('sw.js'),manifest=JSON.parse(read('manifest.webmanifest')),cloud=read('supabase-cloud.js'),supabaseConfig=read('supabase-config.js');
+const html=read('index.html'),css=read('style.css'),js=read('app.js'),sw=read('sw.js'),manifest=JSON.parse(read('manifest.webmanifest'));
 check((html.match(/<html\b/g)||[]).length===1&&(html.match(/<\/html>/g)||[]).length===1,'one complete HTML document');
 check(html.includes('lang="ar" dir="rtl"')&&html.includes('CROWN · MAISON DE PARFUM'),'Arabic RTL and store identity');
 const requiredSections=['home','siteIndex','oils','catalog','blend','oud','gifts','advisor','requests','admin','visit'];
@@ -15,7 +15,7 @@ check(requiredSections.every(id=>new RegExp(`id=["']${id}["']`).test(html)),'all
 check(html.includes('فهرس')&&html.includes('index-grid')&&html.includes('الزيوت العطرية'),'visible index directory and oils-first entry');
 check(['oilOrderType','oilOrderSize','oilOrderPrice','addOilOrder'].every(id=>html.includes(`id="${id}"`))&&js.includes('OIL_SPRAY_PRICE')&&js.includes('function addOilOrder()'),'oil size picker and both documented pricing tables are interactive');
 const localStyles=[...html.matchAll(/<link[^>]+href="([^"]+\.css(?:\?[^"]*)?)"/g)].map(m=>m[1]).filter(v=>!/^https?:\/\//i.test(v));check(localStyles.length===1&&localStyles[0].startsWith('style.css?v=royal-night-20261229-v'),'single canonical local stylesheet');
-check((html.match(/<script[^>]+src=/g)||[]).length===4&&html.includes('src="app.js?v=royal-pages-20261228"')&&html.includes('src="ai-service.js?v=royal-entry-20261228"')&&html.includes('src="supabase-config.js?v=cloud-activation-20261229-v1"')&&html.includes('src="supabase-cloud.js?v=cloud-activation-20261229-v1"'),'canonical storefront, AI and Supabase scripts are loaded exactly once');
+check((html.match(/<script[^>]+src=/g)||[]).length===1&&html.includes('src="app.js?v=royal-pages-20261228"')&&!/supabase|cloudflare|ai-service/i.test(html),'storefront runs from one local application script with no external account integrations');
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);check(new Set(ids).size===ids.length,'no duplicate static HTML ids');
 const anchors=[...html.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);const idSet=new Set(ids);check(anchors.every(id=>idSet.has(id)),'all in-page links point to real sections');
 const localRefs=[...html.matchAll(/(?:src|href)="([^"#][^"]*)"/g)].map(m=>m[1].split('?')[0]).filter(v=>!/^https?:\/\//i.test(v)&&!v.startsWith('mailto:')&&!v.startsWith('tel:')&&!v.startsWith('javascript:'));
@@ -40,11 +40,9 @@ const shellEntries=shellStart>=0&&shellEnd>shellStart?[...sw.slice(shellStart+13
 const shellPaths=shellEntries.map(v=>v.split('?')[0].startsWith('./')?v.split('?')[0].slice(2):v.split('?')[0]);
 check(shellEntries.length>0&&new Set(shellEntries).size===shellEntries.length,'PWA offline shell has entries without duplicate URLs');
 check(shellPaths.every(exists),'every PWA offline shell asset exists in the repository');
-check(['./index.html','./style.css?v=royal-night-20261229-v12','./supabase-config.js?v=cloud-activation-20261229-v1','./supabase-cloud.js?v=cloud-activation-20261229-v1','./app.js?v=royal-pages-20261228','./ai-service.js?v=royal-entry-20261228','./manifest.webmanifest?v=store-controls-20261229-v13'].every(v=>shellEntries.includes(v)),'PWA offline shell references the current page, styles, Supabase, AI and manifest');
-check(cloud.includes("getElementById('siteControlCenter')")&&cloud.includes('authorizeAdmin')&&cloud.includes('uploadImage')&&cloud.includes('mamlaka_settings'),'Supabase cloud controls attach to the real admin panel and enforce admin checks');
-check(supabaseConfig.includes('sb_publishable_')&&!/(?:service_role|sb_secret_)\\s*[:=]/i.test(supabaseConfig),'browser Supabase configuration uses a publishable key only');
+check(['./index.html','./style.css?v=royal-night-20261229-v12','./app.js?v=royal-pages-20261228','./manifest.webmanifest?v=store-controls-20261229-v13'].every(v=>shellEntries.includes(v))&&!shellEntries.some(v=>/supabase|cloudflare|ai-service/i.test(v)),'PWA offline shell contains only local storefront assets and no external account integrations');
 
-check(exists('ai-service.js')&&js.includes('advisorAskAI')&&!js.includes('advisorVoice')&&!html.includes('advisorVoice')&&html.includes('id="advisorQuestion"'),'AI concierge is text-only with safe service configuration and no voice controls');
+check(js.includes('advisorAskAI')&&js.includes('state.products.map')&&js.includes('toLocaleLowerCase')&&!js.includes('MamlakaAI')&&!html.includes('advisorEndpoint')&&html.includes('id="advisorQuestion"'),'local scent advisor searches the on-device catalog without a remote AI endpoint');
 check(html.includes('id="kingdomGate"')&&html.includes('دخول المملكة')&&html.includes('id="enterKingdom"'),'royal entry gate and explicit enter action exist');
 check(js.includes('function initKingdomNavigation()')&&js.includes("$('main > section')")&&js.includes("document.body.classList.add('kingdom-routed')")&&css.includes('.kingdom-routed main>section.is-active'),'main sections navigate one at a time');
 check(!html.includes('<audio')&&!html.includes('<video')&&!html.includes('advisorVoice')&&!js.includes('SpeechRecognition')&&js.includes('function bindAmbientMusic()')&&js.includes('AudioContext')&&js.includes('ambientMusic.stop()'),'music is opt-in, low-volume Web Audio and has no autoplay, audio files, or microphone access');
@@ -72,7 +70,7 @@ check(rows.filter(p=>p.imageSource&&p.image).length>=6,'selected product images 
 
 const pids=rows.map(p=>String(p.id||'')).filter(Boolean);check(pids.length===rows.length&&new Set(pids).size===pids.length,'canonical product ids are present and unique');
 const oil=JSON.parse(read('oil-catalog-public.json'));check(Array.isArray(oil.products)&&oil.products.length>0&&oil.products.every(p=>p.supplierCatalogItem===true),'supplier oil references remain in their dedicated source file');
-for(const file of ['app.js','sw.js','supabase-config.js','supabase-cloud.js']){try{execFileSync(process.execPath,['--check',path.join(root,file)],{stdio:'pipe'});check(true,`${file} syntax`)}catch{check(false,`${file} syntax`)}}
+for(const file of ['app.js','sw.js']){try{execFileSync(process.execPath,['--check',path.join(root,file)],{stdio:'pipe'});check(true,`${file} syntax`)}catch{check(false,`${file} syntax`)}}
 check(css.includes('pyramid-palace.svg')&&exists('assets/images/pyramid-palace.svg'),'illuminated pyramid palace artwork is present');
 check(js.includes('tomb-door-overlay')&&js.includes('index-card'),'directory stones open animated tomb chambers');
 check(css.includes('.tomb-door-frame')&&css.includes('.index-card:hover'),'stone doors and illuminated hover treatment are styled');
