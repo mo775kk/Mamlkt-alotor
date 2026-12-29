@@ -12,7 +12,9 @@ check((html.match(/<html\b/g)||[]).length===1&&(html.match(/<\/html>/g)||[]).len
 check(html.includes('lang="ar" dir="rtl"')&&html.includes('CROWN · MAISON DE PARFUM'),'Arabic RTL and store identity');
 const requiredSections=['home','siteIndex','oils','catalog','blend','oud','gifts','advisor','requests','admin','visit'];
 check(requiredSections.every(id=>new RegExp(`id=["']${id}["']`).test(html)),'all primary store sections and index exist');
-check(html.includes('فهرس')&&html.includes('index-grid')&&html.includes('الزيوت العطرية'),'visible index directory and oils-first entry');\ncheck(html.includes('id=\"visitCount\"')&&js.includes('function updateVisitCount()')&&js.includes('mamlaka_visit_count_v1'),'local visit counter appears beside cart and increments once per browser session');\ncheck(!/الجرام الفرنسي:|الشرقي: 15–20 ج\.م/.test(html),'per-gram oil pricing is not exposed in the public catalog section');
+check(html.includes('فهرس')&&html.includes('index-grid')&&html.includes('الزيوت العطرية'),'visible index directory and oils-first entry');
+check(html.includes('id="visitCount"')&&js.includes('function updateVisitCount()')&&js.includes('mamlaka_visit_count_v1'),'local visit counter appears beside cart and increments once per browser session');
+check(!/الجرام الفرنسي:|الشرقي: 15–20 ج\.م/.test(html),'per-gram oil pricing is not exposed in the public catalog section');
 check(['oilOrderType','oilOrderSize','oilOrderPrice','addOilOrder'].every(id=>html.includes(`id="${id}"`))&&js.includes('OIL_SPRAY_PRICE')&&js.includes('function addOilOrder()'),'oil size picker and both documented pricing tables are interactive');
 const localStyles=[...html.matchAll(/<link[^>]+href="([^"]+\.css(?:\?[^"]*)?)"/g)].map(m=>m[1]).filter(v=>!/^https?:\/\//i.test(v));check(localStyles.length===1&&localStyles[0].startsWith('style.css?v=royal-night-20261229-v13'),'single canonical local stylesheet');
 check((html.match(/<script[^>]+src=/g)||[]).length===1&&html.includes('src="app.js?v=royal-pages-20261229-v16"')&&!/supabase|cloudflare|ai-service/i.test(html),'storefront runs from one local application script with no external account integrations');
