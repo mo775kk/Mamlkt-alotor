@@ -7,7 +7,7 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const exists=p=>fs.existsSync(path.join(root,p));
 let passed=0,failed=0;
 function check(ok,label){if(ok){passed++;console.log('PASS '+label)}else{failed++;console.error('FAIL '+label)}}
-const html=read('index.html'),css=read('style.css'),js=read('app.js'),sw=read('sw.js'),manifest=JSON.parse(read('manifest.webmanifest')),cloud=read('supabase-cloud.js'),supabaseConfig=read('supabase-config.js');
+const html=read('index.html'),css=read('style.css'),js=read('app.js'),sw=read('sw.js'),manifest=JSON.parse(read('manifest.webmanifest')),cloud=read('supabase-cloud.js'),supabaseConfig=read('supabase-config.js'),supabaseSql=read('supabase-setup.sql');
 check((html.match(/<html\b/g)||[]).length===1&&(html.match(/<\/html>/g)||[]).length===1,'one complete HTML document');
 check(html.includes('lang="ar" dir="rtl"')&&html.includes('CROWN · MAISON DE PARFUM'),'Arabic RTL and store identity');
 const requiredSections=['home','siteIndex','oils','catalog','blend','oud','gifts','advisor','requests','admin','visit'];
@@ -42,6 +42,8 @@ check(shellEntries.length>0&&new Set(shellEntries).size===shellEntries.length,'P
 check(shellPaths.every(exists),'every PWA offline shell asset exists in the repository');
 check(['./index.html','./style.css?v=royal-night-20261229-v12','./supabase-config.js?v=cloud-activation-20261229-v1','./supabase-cloud.js?v=cloud-activation-20261229-v1','./app.js?v=royal-pages-20261228','./ai-service.js?v=royal-entry-20261228','./manifest.webmanifest?v=store-controls-20261229-v13'].every(v=>shellEntries.includes(v)),'PWA offline shell references the current page, styles, Supabase, AI and manifest');
 check(cloud.includes("getElementById('siteControlCenter')")&&cloud.includes('authorizeAdmin')&&cloud.includes('uploadImage')&&cloud.includes('mamlaka_settings'),'Supabase cloud controls attach to the real admin panel and enforce admin checks');
+check(cloud.includes('Storage.prototype.removeItem')&&cloud.includes('Storage.prototype.clear')&&cloud.includes("JSON.stringify({__deleted:true})"),'cloud sync propagates localStorage removals and clear operations');
+check(supabaseSql.includes('Admins can read Mamlaka products')&&supabaseSql.includes('Public and admins can read Mamlaka settings')&&supabaseSql.includes('public and admins can read app settings')&&!supabaseSql.includes('for select to anon, authenticated using (true)'),'Supabase setup SQL restricts legacy product JSON and consolidates public settings policies');
 check(supabaseConfig.includes('sb_publishable_')&&!/(?:service_role|sb_secret_)\\s*[:=]/i.test(supabaseConfig),'browser Supabase configuration uses a publishable key only');
 
 check(exists('ai-service.js')&&js.includes('advisorAskAI')&&!js.includes('advisorVoice')&&!html.includes('advisorVoice')&&html.includes('id="advisorQuestion"'),'AI concierge is text-only with safe service configuration and no voice controls');
