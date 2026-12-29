@@ -39,6 +39,10 @@ google.onclick=async()=>{google.disabled=true;try{await loginWithGoogle()}catch(
 async function activateSession(session){if(!session){s.ready=false;status('تم تسجيل الخروج — العرض المحلي متاح');return}try{await authorizeAdmin(session.user);s.ready=true;await sync()}catch(e){s.ready=false;status(e?.message||'هذا الحساب غير مصرح له بالإدارة',true);console.warn('[Mamlaka Admin Auth]',e)}}
 async function boot(){if(!cfg.url||!cfg.anonKey||/ضع_هنا|YOUR_/i.test(cfg.url+cfg.anonKey)){status('بانتظار إعداد Supabase');return}if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(cfg.url)||cfg.anonKey.length<20){status('بيانات Supabase غير صحيحة',true);return}try{const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');s.client=createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});const r=await s.client.auth.getSession();if(r.data.session)await activateSession(r.data.session);else await sync();s.client.auth.onAuthStateChange((_e,session)=>{setTimeout(()=>activateSession(session).catch(fail),0)})}catch(e){fail(e)}}
 window.MamlakaCloud={signIn:login,signOut:logout,sync,checkConnection,uploadImage,get ready(){return s.ready},get configured(){return !!s.client}};
-const original=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){original.call(this,k,v);if(this===window.localStorage)queue(String(k),String(v))};
+const original=Storage.prototype.setItem,originalRemove=Storage.prototype.removeItem,originalClear=Storage.prototype.clear;
+Storage.prototype.setItem=function(k,v){original.call(this,k,v);if(this===window.localStorage)queue(String(k),String(v))};
+Storage.prototype.removeItem=function(k){const key=String(k),tracked=this===window.localStorage&&validKey(key);originalRemove.call(this,key);if(tracked)queue(key,JSON.stringify({__deleted:true}))};
+Storage.prototype.clear=function(){const tracked=this===window.localStorage?Array.from({length:this.length},(_,i)=>this.key(i)).filter(k=>k&&validKey(k)):[];originalClear.call(this);tracked.forEach(k=>queue(k,JSON.stringify({__deleted:true})))};
+
 document.addEventListener('DOMContentLoaded',()=>{panel();boot()});
 })();
