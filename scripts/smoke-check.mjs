@@ -23,7 +23,7 @@ const anchors=[...html.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]);const idSet=ne
 const localRefs=[...html.matchAll(/(?:src|href)="([^"#][^"]*)"/g)].map(m=>m[1].split('?')[0]).filter(v=>!/^https?:\/\//i.test(v)&&!v.startsWith('mailto:')&&!v.startsWith('tel:')&&!v.startsWith('javascript:'));
 check(localRefs.every(v=>exists(v)),'all local HTML assets exist');
 check(css.includes('assets/images/pyramid-palace.svg')&&exists('assets/images/pyramid-palace.svg'),'royal pyramid scene asset exists');
-check(html.includes('gate-pyramid-scene')&&html.includes('ادخل إلى قلب الهرم')&&app.includes('gate.classList.add(\'is-entering\')')&&app.includes('window.setTimeout(finishEntry,1100)')&&css.includes('.kingdom-gate.is-entering::before'),'entry gate animates a camera push through the pyramid portal');
+check(html.includes('gate-pyramid-scene')&&html.includes('ادخل إلى قلب الهرم')&&js.includes('gate.classList.add(\'is-entering\')')&&app.includes('window.setTimeout(finishEntry,1100)')&&css.includes('.kingdom-gate.is-entering::before'),'entry gate animates a camera push through the pyramid portal');
 check(css.includes('Warm luxury light theme')&&css.includes('--bg:#f7f2e8!important')&&css.includes('color:#5d564b!important'),'warm high-contrast light theme overrides legacy dark layers');
 check(js.includes('Original, low-volume lounge bed')&&js.includes('موسيقى لاونج هادئة')&&!js.includes('filter.frequency.value=680'),'soft original lounge music replaces ominous drone audio');
 check(css.includes('@media(max-width:520px)')&&css.includes('grid-template-columns:repeat(2,minmax(0,1fr))'),'mobile layout and two-column product cards');
